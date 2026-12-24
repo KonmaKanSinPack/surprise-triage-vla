@@ -3,7 +3,7 @@
 ## 当前状态快照
 
 - **所处阶段**：刚完成独立仓库初始化（第 0 步尚未开始）。
-- **Git 与远端**：本地 `main` 分支已有初始脚手架，已绑定远端 `https://github.com/KonmaKanSinPack/surprise-triage-vla.git`。因本机全局配置 `C:/Users/saier/.gitconfig` 指向本地代理 `http://127.0.0.1:7897` 且建仓时代理未开启，**尚未执行首次 `git push -u origin main`**；代理连通后可直接推送。
+- **Git 与远端**：本地 `main` 分支已与远端 `https://github.com/KonmaKanSinPack/surprise-triage-vla.git` 同步。
 - **已就位复用文件**：
   - [src/stats_utils.py](../src/stats_utils.py)：精确符号翻转检验（$n \le 20$ 精确枚举，大样本 10,000 次随机翻转）、Holm-Bonferroni 校正、bootstrap 95% 置信区间、遗忘率 FGT / 反向迁移 BWT、适应速度与预算插值。
   - [paper/plot_style.py](../paper/plot_style.py)：自动启用纯嵌入式 Type 1 Times 矢量图样式（无 LaTeX 时自动回退）。

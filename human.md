@@ -9,7 +9,7 @@
 - **项目目标**：推进第二篇顶会论文（目标 **NeurIPS 2027** 预计 5 月截稿，或 **CoRL 2027** 预计 6 月截稿）——**非平稳物理环境下的隐空间世界模型意外分诊与子空间定向自进化 VLA**。
 - **核心一句话**：机器人在“桌面变滑/物体变重（物理变了）”和“任务指令变了（规则变了）”两种隐蔽变化下，把隐空间动力学预测误差和策略价值误差拆开分诊；物理变了就立刻暂停在过期世界模型里做梦，并用定向秩一协方差重置只重学受影响的子空间，不洗掉其他还有效的旧技能。
 - **目前进度**：仓库骨架、数学规格、路线图、统计工具和纯 Type 1 制图样式都已搬运就位，**第 0 步尚未开始**。
-- **待做的第一步 Git 操作**：远端已绑定 `https://github.com/KonmaKanSinPack/surprise-triage-vla.git`。由于本机 Git 代理配置为 `http://127.0.0.1:7897`，打开代理后在仓库根目录运行一句 `git push -u origin main` 即可完成首次推送。
+- **Git 与远端**：本地与远端 `origin/main`（`https://github.com/KonmaKanSinPack/surprise-triage-vla.git`）已同步。
 
 ---
 
@@ -48,7 +48,7 @@
 ## 5. 给新窗口 AI 的开场白 + 四条不能踩的红线
 
 ### 开新窗口直接复制这句话
-> 请先依次阅读 `AGENTS.md`、`human.md`、`docs/idea.md`、`docs/roadmap.md` 和 `docs/rsi_protocol.md`；如果本机代理已连通先把本地 `main` 推送到 `origin`，然后按路线图启动第 0 步（联网做 2025–2026 真文献查重并生成 `docs/literature_check.md`，同时检查本机或可用 GPU/Python/MuJoCo/LIBERO 环境）。
+> 请先依次阅读 `AGENTS.md`、`human.md`、`docs/idea.md`、`docs/roadmap.md` 和 `docs/rsi_protocol.md`，然后直接按路线图启动第 0 步（联网做 2025–2026 真文献查重并生成 `docs/literature_check.md`，同时检查本机或可用 GPU/Python/MuJoCo/LIBERO 环境）。
 
 ### 四条绝对不能踩的红线
 1. **试跑种子和正式种子彻底隔离**：调参和排错只用 `seed=0`，正式统计一律跑未见过的固定种子列表，绝不混放。

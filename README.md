@@ -14,7 +14,7 @@
 
 ## 当前进度（立项起步）
 
-- 本地仓库骨架已初始化，远端已指向 `https://github.com/KonmaKanSinPack/surprise-triage-vla.git`（代理连通后运行 `git push -u origin main` 即可完成首次推送）。
+- 仓库骨架与零上下文交接文档已就绪并已推送到 `https://github.com/KonmaKanSinPack/surprise-triage-vla.git`。
 - **推荐第一步**：按 [docs/roadmap.md](docs/roadmap.md) 启动 **第 0 步（2025–2026 真实文献核查与 GPU/LIBERO 环境检查）**，随后立刻进入 **第 1 步（纯 CPU 2D 连续物理最小可证伪原型）**。
 
 ## 目录与已有复用模块
