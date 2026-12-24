@@ -34,8 +34,8 @@
 
 ### 2. 核心数学运算规格（供 `src/` 直接实现）
 1. **隐空间逆协方差维护（事前陌生度开关）**：
-   - 初始化 $P_0 = \lambda^{-1} I_d$（有效 $\lambda \ge 10^{-3}$），行动前计算陌生度 $\sigma_{\text{epi}}(z_t) = \sqrt{z_t^\top P_{t-1} z_t}$。
-   - 陌生度超阈值 $\tau_{\text{epi}}$ 时主动降速或切回谨慎真实交互/慢规划；每次完成有效真实校准交互后，用 $O(d^2)$ Sherman-Morrison 公式精确更新，并做数值对称化 $P_t \leftarrow \frac{1}{2}(P_t + P_t^\top)$ 保持严格正定：
+   - 初始化 $P_0 = \lambda^{-1} I_d$（有效 $\lambda \ge 10^{-3}$，阈值 $\tau_{\text{epi}} > 0$），行动前计算陌生度 $\sigma_{\text{epi}}(z_t) = \sqrt{z_t^\top P_{t-1} z_t}$。
+   - 陌生度超阈值 $\tau_{\text{epi}}$ 时主动降速或切回谨慎真实交互/慢规划；每次完成有效真实校准交互后（含所有计入 $N_{\text{epi}}(T)$ 的超阈值校准步），用 $O(d^2)$ Sherman-Morrison 公式以当前观测状态 $z_t$ 精确更新，并做数值对称化 $P_t \leftarrow \frac{1}{2}(P_t + P_t^\top)$ 保持严格正定：
      $$P_t = P_{t-1} - \frac{P_{t-1} z_t z_t^\top P_{t-1}}{1 + z_t^\top P_{t-1} z_t}.$$
 2. **双通道非对称意外分诊（核心创新）**：
    - 真实交互得到 $(z_{t+1}, r_t)$ 后，同步计算两个残差：
@@ -46,10 +46,10 @@
      - **通道 A（$e_{\text{dyn}}$ 超阈值或累积超标）→ 世界模型过时**：立刻**暂停梦境策略微调**（防错误教材毒害），切回真实交互收集少量物理校准步，并定向更新世界模型；直到局部 $e_{\text{dyn}}$ 回落到安全区间后再恢复梦境微调。
      - **通道 B（$e_{\text{dyn}}$ 正常，仅 $e_{\text{task}}$ 超标）→ 物理未变、策略或任务规则失配**：世界模型保持不动（避免无谓洗掉准确动力学），定向唤醒慢规划并更新策略适配头。
 3. **子空间定向秩一膨胀与防遗忘更新**：
-   - 触发异常时，沿最近 $L' \le L$ 步触发意外的隐空间单位轨迹方向 $u_j = z_{t_j} / \|z_{t_j}\|_2$（带衰减权重 $\eta_j = \gamma_{\text{tr}}^j$）顺序执行**定向秩一协方差膨胀**：
+   - 触发异常时，取超参数 $\gamma_{\text{reset}} \in (0, 1]$、$\gamma_{\text{tr}} \in (0, 1]$（从而衰减权重 $\eta_j = \gamma_{\text{tr}}^j \in (0, 1]$ 且 $\eta_j \gamma_{\text{reset}} \le 1$），沿最近 $L' \le L$ 步触发意外的非零隐空间状态（$\|z_{t_j}\|_2 > 0$，零向量则跳过）构造单位轨迹方向 $u_j = z_{t_j} / \|z_{t_j}\|_2$，顺序执行**定向秩一协方差膨胀**：
      $$P \leftarrow P + \alpha_j u_j u_j^\top, \qquad \alpha_j = \max\!\big(0,\; \eta_j \gamma_{\text{reset}} \lambda^{-1} - u_j^\top P u_j\big).$$
-   - 在世界模型与策略适配头的在线回放更新中，配套施加带时间权重的子空间回放衰减
-     $$\omega_i \leftarrow \omega_i \cdot \Big(1 - (1-\gamma_{\text{rep}})\min\!\Big(1,\, \max_{0 \le j < L'} \eta_j (\hat{z}_i^\top u_j)^2\Big)\Big)$$
+   - 在世界模型与策略适配头的在线回放更新中，记回放池历史样本的单位方向为 $\bar{z}_i = z_i / \|z_i\|_2$（与世界模型预测状态 $\hat{z}_{t+1}$ 区分），取回放衰减系数 $\gamma_{\text{rep}} \in (0, 1]$，配套施加带时间权重的子空间回放衰减
+     $$\omega_i \leftarrow \omega_i \cdot \Big(1 - (1-\gamma_{\text{rep}})\min\!\Big(1,\, \max_{0 \le j < L'} \eta_j (\bar{z}_i^\top u_j)^2\Big)\Big)$$
      或正交投影约束，降低陈旧冲突样本的惯性，同时尽量不扰动正交或低重叠的老任务子空间。
 
 ---
@@ -59,15 +59,15 @@
 理论推导追求“每一步紧扣真实实现、交代清楚适用边界”：
 
 1. **命题 1（过期梦境毒害与单信号失败分离）**：
-   - **过期世界模型做梦发散**：构造隐蔽动力学漂移环境（观测表观不变、底层转移参数偏移），证明若不基于 $e_{\text{dyn}}$ 暂停梦境微调，按旧世界模型持续更新策略会产生与模型误差相关的持续退化甚至发散；
-   - **单信号失效边界**：只用 $e_{\text{task}}$ 无法区分动力学漂移与任务漂移，会误伤准确世界模型或持续放任过期世界模型做梦；纯事后有限窗口触发在未知时间进入 $K$ 个陌生工况时必然承受 $\Omega(K)$ 次首步风险。
-2. **定理 1（无 $\log T$ 迹上界、算子单调全局下界、累积重叠与重校准恢复）**：
-   - **双上界（含无 $\log T$ 迹上界）**：在 $M$ 次控制器定向重置（轨迹长 $L$）下，陌生度超阈值真机校准次数 $N_{\text{epi}}(T)$ 同时受椭圆势能上界和**不含 $\log T$ 的迹上界**约束：
-     $$N_{\text{epi}}(T) \le \min\left\{\frac{d\log(1+\frac{T}{d\lambda}) + ML\log(1+\frac{T}{\lambda})}{\log(1+\tau_{\text{epi}}^2)},\;\; \frac{1+\tau_{\text{epi}}^2}{\lambda \tau_{\text{epi}}^4}\!\left(d + M\gamma_{\text{reset}}\sum_{j=0}^{L-1}\gamma_{\text{tr}}^j\right)\right\},$$
-     当 $d+M = o(T)$ 时严格次线性增长。
-   - **全局重置 $\Omega(Md)$ 连带下界（算子单调性证法）**：对任意非对角正定前序矩阵 $P^- \succ 0$，全局均匀重置 $P_0^+ = (1-\gamma)P^- + cI_d \succeq cI_d$（$c=\gamma/\lambda > \tau_{\text{epi}}^2$），即便中间在其他正交方向 $X$ 上做任意多次更新（$X^\top e_i=0$），由矩阵求逆算子单调性仍有 $P_n \succeq (c^{-1}I_d + XX^\top)^{-1}$，迫使未变化方向产生 $\Omega(Md)$ 额外唤醒，而定向秩一重置为 $0$。
-   - **多次更新累积重叠条件**：对非正交老方向 $z_{\text{old}}$（余弦重叠 $\rho_k = z_{\text{old}}^\top u_k$），只要 $\sum_k \alpha_k \rho_k^2 \le \tau_{\text{epi}}^2 - q_{\text{init}}$ 即可保证零连带超阈值。
-   - **分诊重校准恢复条件**：给出暂停梦境并完成局部动力学校准后，局部预测误差回落至阈值内并恢复梦境策略单调改进的充分条件。
+   - **过期世界模型做梦退化与失稳**：构造隐蔽动力学漂移环境（观测表观不变、底层转移参数偏移），证明若不基于 $e_{\text{dyn}}$ 暂停梦境微调，按旧世界模型持续更新策略会在一般有界任务中产生与模型漂移误差相关的持续性能退化（收敛到错误或次优策略），并在无界连续线性控制（如动作增益偏移的线性系统）中直接导致闭环失稳发散；
+   - **单信号失效边界**：只用 $e_{\text{task}}$ 时，可构造动力学漂移与任务漂移在当前策略下产生完全同分布的 $e_{\text{task}}$，使任何仅依赖 $e_{\text{task}}$ 的分诊规则都无法区分两类漂移（要么误伤准确世界模型，要么放任过期世界模型继续做梦）；纯事后有限窗口触发在未知时间依次进入 $K$ 个互不相同的陌生工况，且各工况之间相隔超过检测器的有限窗口长度（经稳态步冲刷恢复）时，必然承受 $\Omega(K)$ 次首步风险。
+2. **定理 1（无 $\log T$ 迹上界、算子反单调性全局下界、累积重叠与重校准恢复）**：
+   - **双上界（含无 $\log T$ 迹上界）**：在 $\|z_t\|_2 \le 1$、$\lambda > 0$、$\tau_{\text{epi}} > 0$、$\gamma_{\text{reset}} \in (0, 1]$、$\gamma_{\text{tr}} \in (0, 1]$ 且每次计入的超阈值校准步均完成一次 Sherman-Morrison 更新的前提下，在 $M$ 次控制器定向重置（单次轨迹长 $L' \le L$）下，陌生度超阈值真机校准次数 $N_{\text{epi}}(T)$ 同时受椭圆势能上界和**不含 $\log T$ 的迹上界**约束：
+     $$N_{\text{epi}}(T) \le \min\left\{\frac{d\log(1+\frac{T}{d\lambda}) + ML\log(1+\frac{T}{\lambda})}{\log(1+\tau_{\text{epi}}^2)},\;\; \frac{1+\tau_{\text{epi}}^2}{\lambda \tau_{\text{epi}}^4}\!\left(d + M\gamma_{\text{reset}}\sum_{j=0}^{L-1}\gamma_{\text{tr}}^j\right)\right\}.$$
+     当 $\lambda, \tau_{\text{epi}}, \gamma_{\text{reset}}$ 为固定常数且 $\gamma_{\text{tr}} \in (0, 1)$（或 $L$ 固定）时，上界为 $O(d+M)$，从而在 $d+M = o(T)$ 时严格次线性增长（若 $\gamma_{\text{tr}} = 1$ 且 $L$ 随 $T$ 增长，则需 $d+ML = o(T)$）。
+   - **全局重置 $\Omega(Md)$ 连带下界（算子反单调性证法）**：考察协方差空间上的全局均匀重置 $P_0^+ = (1-\gamma)P^- + cI_d$，其中 $\gamma \in (0, 1]$、$c = \gamma/\lambda > \tau_{\text{epi}}^2$（含 $\gamma = 1$ 完全重置，区别于信息矩阵 $P^{-1}$ 上的缓慢乘法衰减）。对任意非对角正定前序矩阵 $P^- \succ 0$，均有 $P_0^+ \succeq cI_d$；即便中间在与方向 $e_i$ 正交的其他方向 $X$ 上做任意多次更新（$X^\top e_i = 0$），由正定矩阵求逆的**算子反单调性**（operator anti-monotonicity）仍有 $P_n \succeq (c^{-1}I_d + XX^\top)^{-1}$，从而 $e_i^\top P_n e_i \ge c > \tau_{\text{epi}}^2$。因此存在一组交互序列：包含 $d - r$ 个重置前已学熟（$e_i^\top P^- e_i \le \tau_{\text{epi}}^2$）且与 $r$ 维漂移轨迹（$r \le L < d$）正交的老任务方向，并在每次重置后被回访，使得全局重置至少产生 $M(d - r)$ 次额外唤醒（典型单方向漂移 $r=1$ 时为 $M(d-1) = \Omega(Md)$），而定向秩一重置严格为 $0$。
+   - **多次更新累积重叠条件**：对非正交老方向 $z_{\text{old}}$（内积重叠 $\rho_k = z_{\text{old}}^\top u_k$，当 $\|z_{\text{old}}\|_2 = 1$ 时即余弦重叠），记初始二次型 $q_{\text{init}} = z_{\text{old}}^\top P_{\text{init}} z_{\text{old}}$，即便期间穿插任意次 Sherman-Morrison 更新，只要 $\sum_k \alpha_k \rho_k^2 \le \tau_{\text{epi}}^2 - q_{\text{init}}$ 即可严格保证零连带超阈值。
+   - **分诊重校准恢复条件**：在隐空间动力学与价值函数满足 Lipschitz 连续的假设下，给出暂停梦境并完成局部动力学校准后，结合局部充分覆盖（策略访问邻域内陌生度 $\sigma_{\text{epi}}(z) \le \tau_{\text{epi}}$）与经验残差 $e_{\text{dyn}}$ 回落至阈值内，使模型误差上界小于梦境规划提升量、从而恢复真实回报单调改进的充分条件。
 
 ---
 
