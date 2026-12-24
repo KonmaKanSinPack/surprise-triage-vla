@@ -4,12 +4,13 @@
 
 ## 新对话 / 零上下文接手顺序
 
-首次接手本仓库请按顺序阅读以下三份文档即可完整进入状态：
+首次接手本仓库请按顺序阅读以下文档即可完整进入状态：
 
-1. [AGENTS.md](AGENTS.md) — 项目工程纪律、统计红线与协作约定
-2. [docs/idea.md](docs/idea.md) — 核心科学问题、完整数学公式规格、理论蓝图与双漂移五阶段评测设计
-3. [docs/roadmap.md](docs/roadmap.md) — 当前进度快照、第 0 步到第 4 步的详细执行路线与阶段验收标准
-4. [docs/rsi_protocol.md](docs/rsi_protocol.md) — 实验计时、调用/交互账本与中断停机协议
+1. [human.md](human.md) — 人类从 0 接手指南（现状、拍板节点、目录地图与开场白）
+2. [AGENTS.md](AGENTS.md) — 项目工程纪律、统计红线与协作约定
+3. [docs/idea.md](docs/idea.md) — 核心科学问题、完整数学公式规格、理论蓝图与双漂移五阶段评测设计
+4. [docs/roadmap.md](docs/roadmap.md) — 当前进度快照、第 0 步到第 4 步的详细执行路线与阶段验收标准
+5. [docs/rsi_protocol.md](docs/rsi_protocol.md) — 实验计时、调用/交互账本与中断停机协议
 
 ## 当前进度（立项起步）
 
