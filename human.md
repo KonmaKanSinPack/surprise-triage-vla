@@ -1,57 +1,107 @@
 # 人类从 0 接手指南（surprise-triage-vla）
 
-这份文档专门写给**从零接手本仓库或隔一段时间回来继续推进的人类**。按下面顺序看，5 分钟就能接上节奏。
+这份文档专门写给**从零接手本仓库或隔一段时间回来继续推进的人类**。按下面顺序读，5 分钟就能接上节奏并把现有代码从零跑通。
 
 ---
 
-## 1. 一分钟看懂项目现状
+## 1. 一分钟看懂当前进度与最新交付物
 
-- **项目目标**：推进第二篇顶会论文（目标 **NeurIPS 2027** 预计 5 月截稿，或 **CoRL 2027** 预计 6 月截稿）——**非平稳物理环境下的隐空间世界模型意外分诊与子空间定向自进化 VLA**。
-- **核心一句话**：机器人在“桌面变滑/物体变重（物理变了）”和“任务指令变了（规则变了）”两种隐蔽变化下，把隐空间动力学预测误差和策略价值误差拆开分诊；物理变了就立刻暂停在过期世界模型里做梦，并用定向秩一协方差重置只重学受影响的子空间，不洗掉其他还有效的旧技能。
-- **目前进度**：仓库骨架、数学规格、路线图、统计工具和纯 Type 1 制图样式都已搬运就位，**第 0 步尚未开始**。
-- **Git 与远端**：本地与远端 `origin/main`（`https://github.com/KonmaKanSinPack/surprise-triage-vla.git`）已同步。
-
----
-
-## 2. 人类从 0 上手该按什么顺序看
-
-1. 先花 3 分钟读完本文件（`human.md`），明确每一步什么时候需要你拍板。
-2. 再读 [docs/idea.md](docs/idea.md) 的前两节，看清我们要解决的真问题、要打败的 6 个对照组（含“总是重置世界模型”和“同信息简单对照”）。
-3. 再扫一眼 [docs/roadmap.md](docs/roadmap.md)，确认第 0 步到第 4 步的验收标准。
-4. 涉及实验记账或遇错停机规定时，查 [docs/rsi_protocol.md](docs/rsi_protocol.md)。
+- **项目目标**：冲刺机器学习/机器人顶会（**NeurIPS 2027** 预计 5 月截稿，或 **CoRL 2027** 预计 6 月截稿，按 ICML/NeurIPS 机理标准打磨）——**非平稳物理环境下的隐空间世界模型意外分诊与子空间定向自进化 VLA**。
+- **核心痛点与解法（大白话）**：多任务机器人在现实里遇到视觉看不出来的物理变化（桌面变滑、物体变重、执行器偏转）或任务要求暗变时，护旧方法（大回放池、`EWC`）会把过时物理锁死改不动，而清库方法（`CAWM` 按时间清空回放池、全局重置）会把其他没变的老技能一锅端忘光。我们给机器人加上**手感变化（$\Delta\text{proprio}$）+ 物理/任务双通道分诊 + 轨迹正交基子空间选择性遗忘与定向秩一协方差重置**，做到只修坏掉的那一小块，不伤其他老本领。
+- **当前进度**：**第 0 步（真文献查重与硬件/底座定型）和第 1 步（纯 CPU 2D 连续物理 50 正式种子验证 + 机理显微镜实验）已全部完成并过关**，下一步是 **第 2 步（上 5080/4090 跑 LIBERO 隐蔽物理漂移信号探针）**。
+- **最直接可用的结果**：
+  - 2025–2026 真文献查重表与基线定位：[docs/literature_check.md](docs/literature_check.md)
+  - 50 正式种子验证数据：[results/formal_2d_1to50.json](results/formal_2d_1to50.json)（`Ours` P4a `0.71` / P5a `0.65` / P5a 额外唤醒 `0.2` / P4b `0.90` / P5b `0.68`，定理 1 全程 **0/650 违反**；对比 `Naive-Dream` P4a `0.09`、`EWC` P4a `0.10`、`CAWM` P5a `0.08` 且唤醒 `36.1`、`Global-Reset` P5a `0.15` 且唤醒 `34.9`，6 项锁定 Holm 主检验 5 项 $p = 0.0006$ 极显著）
+  - 16 种子梦境/真机步数比机理数据：[results/diag_dream_ratio_1to16.json](results/diag_dream_ratio_1to16.json)（高梦境比 `D=140` 时 `Ours` P4a 升至 `1.00`，同时也诚实查明同步轻量更新下停梦相对不停梦无显著优势，真正核心驱动力是双通道分诊与轨迹正交基子空间定向遗忘）
+- **已锁定算力分工**：
+  - **16 GB RTX 5080**：主力跑 **SmolVLA (450M)**（LIBERO + Meta-World 双环境多种子全基线）；
+  - **24 GB RTX 4090**：跨骨干跑 **OpenVLA-OFT (7B)** 或 **$\pi_0$ (3.3B)**（冻结前向零量化直跑）；
+  - **本机 8 GB RTX 4060**：纯 CPU 机理分析、代码调试与论文画图。
 
 ---
 
-## 3. 四个需要人类把关的关键节点（不过关就不烧卡）
+## 2. 主干链路与目录地图
 
-| 阶段 | AI 要交给你什么 | 你要检查并拍板什么 |
-| --- | --- | --- |
-| **第 0 步（查重与摸底，零训练）** | 2025–2026 真文献查重表 `docs/literature_check.md` + 算力机与 LIBERO 运行报告 | 确认没直接撞车；拍板用哪台 GPU 机器、选哪个现成开源冻结 VLA 基座 |
-| **第 1 步（纯 CPU 2D 物理最小原型）** | `envs/push2d_drift.py`、`src/latent_triage.py`、`benchmarks/bench_2d_cpu.py` 与 50 种子结果 | 确认 3 件事：物理漂移下“一直做梦”真的会掉分；加了本体感觉差值后真能分清物理漂移和任务漂移；定向重置在综合权衡上明显压过全部 6 个对照组。**没过立刻改方案，绝不硬上 3D** |
-| **第 2 步（LIBERO 信号探针，`seed=0`）** | `envs/libero_drift.py` 与仅在 `seed=0` 上的信噪比报告 | 确认真实 3D 连续画面下，$e_{\text{dyn}}$ 对摩擦/质量变化的区分度显著高于纯视觉，且对任务切换误报可控 |
-| **第 3 步（冻结方案与检验家族）** | `seed=0` 全基线跑通报告 + 代码里写死的超参和 Holm 检验清单 | 确认检验项和预算分配没有偷看正式种子，批准后才放行第 4 步烧卡跑正式种子 |
+核心数据/控制流按下面 5 步走：
+1. **观测编码**（`envs/push2d_drift.py`）：把冻结视觉-语言场景特征与本体感觉变化量（$\Delta\text{proprio}$）映射到归一化隐状态 $z_t$（$\|z_t\|_2 \le 1$）。
+2. **事前陌生度开关**（`src/latent_triage.py`）：行动前算 $\sigma_{\text{epi}}(z_t) = \sqrt{z_t^\top P_{t-1} z_t}$，超阈值切入谨慎探索，执行后做 Sherman-Morrison 精确更新。
+3. **双通道意外分诊**（`src/latent_triage.py`）：真机执行一步后，用世界模型（`src/tiny_world_model.py`）同时算物理残差 $e_{\text{dyn}}$（含缓变磨损 CUSUM）与非对称任务欠收 $e_{\text{task}} = \max(0, \hat{r}_t - r_t)$。
+4. **子空间定向修复**（`src/latent_triage.py`）：触发漂移时从近期轨迹提取 SVD 正交基 $Q$，沿 $Q$ 做定向秩一协方差膨胀，并按投影能量 $\|Q^\top \bar{z}_i\|_2^2$ 选择性衰减陈旧冲突样本（物理漂移同时衰减动力学与任务权重；任务漂移只衰减任务权重，不动动力学）。
+5. **基准汇总与统计检验**（`benchmarks/bench_2d_cpu.py` + `src/stats_utils.py`）：从 P1→P2→P3 共享检查点分叉出 P4a→P5a 与 P4b→P5b，输出逐种子 JSON 与锁定 Holm-Bonferroni 主检验结果。
 
----
-
-## 4. 仓库目录地图
-
+### 目录地图
 - **根目录**：`human.md`（本文件）、[README.md](README.md)（速览）、[AGENTS.md](AGENTS.md)（给 AI 看的工程与统计红线）。
-- **`docs/`**：[idea.md](docs/idea.md)（问题、数学公式与双漂移实验设计）、[roadmap.md](docs/roadmap.md)（五阶段路线图）、[rsi_protocol.md](docs/rsi_protocol.md)（实验账本与停机协议）；第 0 步后会新增 `literature_check.md`。
-- **`src/`**：核心算法代码目录；已就位 [stats_utils.py](src/stats_utils.py)（精确符号翻转检验、Holm 校正、bootstrap 置信区间、遗忘率/反向迁移计算）。
-- **`envs/`**：2D 物理漂移环境和 LIBERO / ManiSkill 物理参数动态修改包装器（第 1、2 步建设）。
-- **`benchmarks/`**：CPU 基准和 LIBERO 五阶段全基线评测脚本（第 1、3 步建设）。
-- **`tests/`**：理论双上界 0 违反、正交零连带、分诊正确性与断点不覆盖测试（随开发补齐）。
-- **`paper/`**：论文源码与自动核验脚本；已就位 [plot_style.py](paper/plot_style.py)（纯嵌入式 Type 1 Times 矢量图样式）。
+- **`docs/`**：[idea.md](docs/idea.md)（问题、完整数学规格与理论蓝图）、[literature_check.md](docs/literature_check.md)（11 篇 2024–2026 真文献查重与底座选型）、[roadmap.md](docs/roadmap.md)（五阶段进度）、[rsi_protocol.md](docs/rsi_protocol.md)（实验账本与停机协议）。
+- **`src/`**：[latent_triage.py](src/latent_triage.py)（通用逆协方差、分诊器、正交基子空间回放池）、[tiny_world_model.py](src/tiny_world_model.py)（纯 NumPy 2 隐层 SiLU 世界模型与解析 BPTT 梦境微调）、[stats_utils.py](src/stats_utils.py)（精确符号翻转检验、Holm 校正、bootstrap CI、FGT/BWT）。
+- **`envs/`**：[push2d_drift.py](envs/push2d_drift.py)（2D 连续物理双漂移环境）；第 2 步将新增 `libero_drift.py`。
+- **`benchmarks/`**：[bench_2d_cpu.py](benchmarks/bench_2d_cpu.py)（2D 五阶段 9 主方法 + 4 消融 + 4 组机理显微镜）、[diag_dream_ratio.py](benchmarks/diag_dream_ratio.py)（梦境/真机步数比边界实验）。
+- **`tests/`**：[test_latent_triage.py](tests/test_latent_triage.py)（9 项定理核验、梯度差分与防覆盖测试）。
+- **`results/`**：冻结的 2D 试跑与 50 种子正式实验 JSON。
+- **`paper/`**：[plot_style.py](paper/plot_style.py)（纯嵌入式 Type 1 Times 矢量图样式）。
 
 ---
 
-## 5. 给新窗口 AI 的开场白 + 四条不能踩的红线
+## 3. 由浅入深的读码顺序（先读哪 3 个文件）
 
-### 开新窗口直接复制这句话
-> 请先依次阅读 `AGENTS.md`、`human.md`、`docs/idea.md`、`docs/roadmap.md` 和 `docs/rsi_protocol.md`，然后直接按路线图启动第 0 步（联网做 2025–2026 真文献查重并生成 `docs/literature_check.md`，同时检查本机或可用 GPU/Python/MuJoCo/LIBERO 环境）。
+1. **[src/latent_triage.py](src/latent_triage.py)**：整个项目的通用数学核心，不依赖任何仿真器或神经网络框架，先读懂 `LatentSurpriseTriage` 和 `WeightedReplayBuffer` 就懂了 70% 主干。
+2. **[envs/push2d_drift.py](envs/push2d_drift.py)**：看清隐蔽物理漂移、隐蔽目标漂移、特征重叠度 $\rho$ 与 $\Delta\text{proprio}$ 编码如何构造。
+3. **[benchmarks/bench_2d_cpu.py](benchmarks/bench_2d_cpu.py)**：看 `MethodAgent` 的开关表与 `evaluate_single_seed`，一眼看懂 9 个方法如何从同一共享 P3 检查点公平分叉。
+- 可先跳过的辅助代码：`src/tiny_world_model.py`（纯手写 NumPy MLP/Adam/BPTT 反向传播细节）、`src/stats_utils.py` 和 `paper/plot_style.py`（通用统计与画图工具）。
 
-### 四条绝对不能踩的红线
-1. **试跑种子和正式种子彻底隔离**：调参和排错只用 `seed=0`，正式统计一律跑未见过的固定种子列表，绝不混放。
-2. **主检验家族开跑前写死**：写清要比较哪几组和 Holm 校正家族，禁止跑完挑好看的结果改检验名单；成本省了但成功率降了必须并列汇报。
-3. **文献零编造**：每篇引用必须查 arXiv / OpenReview / 会议官网原文核对标题、作者和年份，禁止凭记忆直接引用。
-4. **双盲打包零泄露**：所有论文数字从冻结 JSON 自动生成宏，打包匿名补充材料必须加 `python -B` 禁写 `.pyc` 并做全量二进制路径扫描。
+---
+
+## 4. 关键概念/公式与代码对照表
+
+| 论文概念 / 数学符号 | 代码位置与具体符号 |
+| --- | --- |
+| 事前陌生度 $\sigma_{\text{epi}}(z_t) = \sqrt{z_t^\top P_{t-1} z_t}$ | [src/latent_triage.py](src/latent_triage.py) $\to$ `LatentSurpriseTriage.epistemic_uncertainty` |
+| Sherman-Morrison 逆协方差更新与对称化 | [src/latent_triage.py](src/latent_triage.py) $\to$ `LatentSurpriseTriage.sherman_morrison_update` |
+| 轨迹 SVD 正交基 $Q$ 提取 | [src/latent_triage.py](src/latent_triage.py) $\to$ `LatentSurpriseTriage.extract_recent_subspace_basis` |
+| 定向秩一协方差膨胀 $P \leftarrow P + \alpha_j u_j u_j^\top$ | [src/latent_triage.py](src/latent_triage.py) $\to$ `LatentSurpriseTriage.directional_rank1_inflate` |
+| 物理残差 $e_{\text{dyn}}$ / 任务欠收 $e_{\text{task}}$ / 缓变 CUSUM | [src/latent_triage.py](src/latent_triage.py) $\to$ `LatentSurpriseTriage.triage_step` |
+| 定理 1 椭圆势能与无 $\log T$ 迹双上界核验 | [src/latent_triage.py](src/latent_triage.py) $\to$ `LatentSurpriseTriage.theoretical_dual_bounds` |
+| 子空间回放衰减 $\|Q^\top \bar{z}_i\|_2^2$（分离 `w_dyn`/`w_task`） | [src/latent_triage.py](src/latent_triage.py) $\to$ `WeightedReplayBuffer.apply_subspace_decay` |
+| 梦境多步展开反向传播（Analytic BPTT） | [src/tiny_world_model.py](src/tiny_world_model.py) $\to$ `LatentWorldModelAndPolicy.dream_policy_step` |
+| 锁定 Holm-Bonferroni 主检验家族 | [benchmarks/bench_2d_cpu.py](benchmarks/bench_2d_cpu.py) $\to$ `LOCKED_HOLM_FAMILY` |
+
+---
+
+## 5. 零猜测跑通命令与常见排错
+
+### 环境依赖（Windows PowerShell 5.1，Python 命令为 `py -3`）
+仅需标准科学计算包：`numpy`、`pytest`（目前开发机为 Python 3.13 + numpy 2.4 + pytest 9.1，纯 CPU 零 GPU 即可跑通第 1 步全套）。
+
+### 最小测试命令（预期：< 1 秒，9 passed）
+```powershell
+py -3 -B -m pytest tests/test_latent_triage.py -v
+```
+**跑对了应该看到**：9 项全部 `PASSED`，覆盖定理 1 双上界 0 违反、全局重置 $M(d-1)$ 下界、BPTT 有限差分精确梯度、指纹防覆盖与禁止试跑/正式混跑。
+
+### 最小可运行试跑命令（预期：~40 秒，单种子 `seed=0`）
+```powershell
+py -3 -B benchmarks/bench_2d_cpu.py --seeds 0 --include-ablations --run-diagnostics --out results/tmp_pilot_check.json
+```
+**跑对了应该看到**：`Ours` 在 P4a/P5a/P4b/P5b 均衡在线、P5a 额外唤醒接近 `0`、`T1V = 0`（定理 1 零违反）、`e_dyn` 区分 P4a vs P4b 的 ROC-AUC 接近 `1.00`。
+
+### 完整 50 正式种子复现命令（10 进程并行约 10 分钟）
+```powershell
+py -3 -B benchmarks/bench_2d_cpu.py --seeds 1..50 --include-ablations --run-diagnostics --workers 10 --out results/repro_2d_1to50.json
+```
+
+### 四个需要人类把关的拍板节点
+| 阶段 | 状态 | 人类要检查并拍板什么 |
+| --- | --- | --- |
+| **第 0 步（文献查重与硬件定型）** | 已完成 | 查重无撞车；已锁定 16G 5080 (`SmolVLA`) + 24G 4090 (`OpenVLA-OFT`) |
+| **第 1 步（2D 纯 CPU 50 种子验证）** | 已完成 | 痛点实锤、5/6 锁定主检验 $p = 0.0006$、定理 1 全程 0 违反；已明确停梦边界 |
+| **第 2 步（LIBERO 信号探针，`seed=0`）** | **下一步** | 确认 3D 连续画面下 $\Delta\text{proprio}$ 提升物理残差区分度，并实测 LIBERO 任务隐空间余弦重叠度 $\rho$ |
+| **第 3 步（LIBERO 冻结方案与检验家族）** | 待启动 | 批准 `seed=0` 全基线跑通与写死的 Holm 清单后，才在 5080/4090 上放行正式多种子 |
+
+### 常见坑与四条不能踩的红线
+- **常见坑**：若指定 `--out` 指向已有不同配置指纹的 JSON，脚本会故意报错退出以保护原始现场，换一个新文件名即可；Windows PowerShell 5.1 不支持 `&&`，串行命令用 `;` 配合 `$LASTEXITCODE`。
+- **红线 1**：试跑种子 `0` 与正式种子 `1..N` 严禁混跑（脚本已内置硬拦）。
+- **红线 2**：主检验家族开跑前写死在代码常量中，禁止跑完挑结果改名单；适应率、保持率与成本并列汇报。
+- **红线 3**：所有外部文献必须核对原文 arXiv / 会议页面，禁止凭记忆编造引用。
+- **红线 4**：匿名补充打包必须用 `py -3 -B` 禁写 `.pyc` 并做全量二进制路径扫描。
+
+### 给新窗口 AI 的开场白
+> 请先依次阅读 `AGENTS.md`、`human.md`、`docs/idea.md`、`docs/literature_check.md`、`docs/roadmap.md` 和 `docs/rsi_protocol.md`。当前已完成第 0 步文献查重、算力定型（16G RTX 5080 + 24G RTX 4090）与第 1 步纯 CPU 2D 50 种子验证，请启动第 2 步：在 5080/4090 环境上搭建 `envs/libero_drift.py` 并运行 `seed=0` 的 `SmolVLA` 隐蔽物理漂移信号探针与任务间特征重叠度 $\rho$ 实测。

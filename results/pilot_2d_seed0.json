@@ -1,0 +1,3277 @@
+{
+  "config": {
+    "latent_dim": 16,
+    "task_overlap": 0.0,
+    "max_steps_per_ep": 15,
+    "ep_p1": 18,
+    "ep_p2": 20,
+    "ep_p3": 6,
+    "warmup_ep_new_task": 3,
+    "ep_p4a": 18,
+    "ep_p5a": 8,
+    "ep_p4b": 18,
+    "ep_p5b": 8,
+    "ep_wear": 18,
+    "wm_updates_per_ep": 28,
+    "rew_updates_per_ep": 32,
+    "dream_updates_per_ep": 20,
+    "awr_updates_per_ep": 22,
+    "dream_horizon": 4,
+    "dream_gamma": 0.92,
+    "batch_size": 64,
+    "lam": 0.05,
+    "tau_epi": 0.42,
+    "gamma_reset": 0.85,
+    "gamma_tr": 0.75,
+    "gamma_rep": 0.03,
+    "trace_len": 6,
+    "tau_dyn": 0.16,
+    "tau_dyn_recover": 0.095,
+    "tau_task": 0.4,
+    "ewc_lambda": 90.0,
+    "same_info_pause_steps": 30
+  },
+  "config_fingerprint": "1a39e9f02af1d4f5",
+  "is_pilot": true,
+  "seeds": [
+    0
+  ],
+  "methods": [
+    "Ours",
+    "No-Dream",
+    "Naive-Dream",
+    "Always-Reset-WM",
+    "Task-Error-Only",
+    "Global-Reset",
+    "CAWM-Style",
+    "EWC-Style",
+    "Same-Info-Simple",
+    "Abl-No-DeltaProprio",
+    "Abl-No-Pause-Dream",
+    "Abl-Inflate-Only",
+    "Abl-Global-Only"
+  ],
+  "elapsed_sec": 40.61,
+  "records": [
+    {
+      "seed": 0,
+      "method": "Ours",
+      "p1_late_sr": 1.0,
+      "p2_late_sr": 0.3333,
+      "p3_sr": 0.8333,
+      "pre_p4_eval_a": 1.0,
+      "pre_p4_eval_b": 1.0,
+      "p4a_overall_sr": 0.3889,
+      "p4a_early_return": -36.6461,
+      "p4a_late_sr": 1.0,
+      "p4a_late_return": 7.3231,
+      "p4a_adapt_ep": 12,
+      "p4a_phys_detected": 1.0,
+      "p4a_paused_steps": 94,
+      "p5a_sr": 1.0,
+      "p5a_return": 10.7135,
+      "p5a_fgt": 0.0,
+      "p5a_bwt": 0.0,
+      "p5a_epi_triggers": 0,
+      "p4b_overall_sr": 0.8333,
+      "p4b_late_sr": 1.0,
+      "p4b_late_return": 10.2223,
+      "p4b_adapt_ep": 6,
+      "p4b_false_phys": 0.0,
+      "p4b_task_correct": 1.0,
+      "p4b_wm_resets": 0,
+      "p5b_sr": 1.0,
+      "p5b_return": 8.7463,
+      "p5b_fgt": 0.0,
+      "p5b_epi_triggers": 0,
+      "wear_late_sr": 0.3333,
+      "wear_phys_detected": 1.0,
+      "theorem1_dual_bound_ok": true,
+      "bounds_a": {
+        "n_epi": 140.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 1.0,
+        "log_det_bound": 1074.7403311599905,
+        "trace_bound": 14211.085306754743,
+        "min_bound": 1074.7403311599905,
+        "satisfied": 1.0
+      },
+      "bounds_b": {
+        "n_epi": 139.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 2.0,
+        "log_det_bound": 1442.303707663558,
+        "trace_bound": 16324.330721694861,
+        "min_bound": 1442.303707663558,
+        "satisfied": 1.0
+      }
+    },
+    {
+      "seed": 0,
+      "method": "No-Dream",
+      "p1_late_sr": 0.0,
+      "p2_late_sr": 0.1667,
+      "p3_sr": 0.0,
+      "pre_p4_eval_a": 0.0,
+      "pre_p4_eval_b": 0.0,
+      "p4a_overall_sr": 0.0,
+      "p4a_early_return": -28.4416,
+      "p4a_late_sr": 0.0,
+      "p4a_late_return": -37.0808,
+      "p4a_adapt_ep": null,
+      "p4a_phys_detected": 1.0,
+      "p4a_paused_steps": 270,
+      "p5a_sr": 0.0,
+      "p5a_return": 2.5333,
+      "p5a_fgt": 0.0,
+      "p5a_bwt": 0.0,
+      "p5a_epi_triggers": 0,
+      "p4b_overall_sr": 0.3333,
+      "p4b_late_sr": 0.125,
+      "p4b_late_return": -6.0262,
+      "p4b_adapt_ep": 8,
+      "p4b_false_phys": 0.0,
+      "p4b_task_correct": 1.0,
+      "p4b_wm_resets": 0,
+      "p5b_sr": 0.0,
+      "p5b_return": -2.5195,
+      "p5b_fgt": 0.0,
+      "p5b_epi_triggers": 0,
+      "wear_late_sr": 0.0,
+      "wear_phys_detected": 1.0,
+      "theorem1_dual_bound_ok": true,
+      "bounds_a": {
+        "n_epi": 130.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 2.0,
+        "log_det_bound": 1442.303707663558,
+        "trace_bound": 16324.330721694861,
+        "min_bound": 1442.303707663558,
+        "satisfied": 1.0
+      },
+      "bounds_b": {
+        "n_epi": 152.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 2.0,
+        "log_det_bound": 1442.303707663558,
+        "trace_bound": 16324.330721694861,
+        "min_bound": 1442.303707663558,
+        "satisfied": 1.0
+      }
+    },
+    {
+      "seed": 0,
+      "method": "Naive-Dream",
+      "p1_late_sr": 1.0,
+      "p2_late_sr": 0.3333,
+      "p3_sr": 0.8333,
+      "pre_p4_eval_a": 1.0,
+      "pre_p4_eval_b": 1.0,
+      "p4a_overall_sr": 0.0556,
+      "p4a_early_return": -38.907,
+      "p4a_late_sr": 0.0,
+      "p4a_late_return": -23.0014,
+      "p4a_adapt_ep": null,
+      "p4a_phys_detected": 0.0,
+      "p4a_paused_steps": 0,
+      "p5a_sr": 1.0,
+      "p5a_return": 10.6794,
+      "p5a_fgt": 0.0,
+      "p5a_bwt": 0.0,
+      "p5a_epi_triggers": 0,
+      "p4b_overall_sr": 0.0,
+      "p4b_late_sr": 0.0,
+      "p4b_late_return": -8.1476,
+      "p4b_adapt_ep": null,
+      "p4b_false_phys": 0.0,
+      "p4b_task_correct": 0.0,
+      "p4b_wm_resets": 0,
+      "p5b_sr": 1.0,
+      "p5b_return": 10.1705,
+      "p5b_fgt": 0.0,
+      "p5b_epi_triggers": 0,
+      "wear_late_sr": 0.0,
+      "wear_phys_detected": 0.0,
+      "theorem1_dual_bound_ok": true,
+      "bounds_a": {
+        "n_epi": 103.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 0.0,
+        "log_det_bound": 707.1769546564232,
+        "trace_bound": 12097.839891814627,
+        "min_bound": 707.1769546564232,
+        "satisfied": 1.0
+      },
+      "bounds_b": {
+        "n_epi": 96.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 0.0,
+        "log_det_bound": 707.1769546564232,
+        "trace_bound": 12097.839891814627,
+        "min_bound": 707.1769546564232,
+        "satisfied": 1.0
+      }
+    },
+    {
+      "seed": 0,
+      "method": "Always-Reset-WM",
+      "p1_late_sr": 1.0,
+      "p2_late_sr": 0.3333,
+      "p3_sr": 0.8333,
+      "pre_p4_eval_a": 1.0,
+      "pre_p4_eval_b": 1.0,
+      "p4a_overall_sr": 0.3333,
+      "p4a_early_return": -32.7679,
+      "p4a_late_sr": 1.0,
+      "p4a_late_return": 7.9237,
+      "p4a_adapt_ep": 14,
+      "p4a_phys_detected": 1.0,
+      "p4a_paused_steps": 117,
+      "p5a_sr": 0.5,
+      "p5a_return": 2.3067,
+      "p5a_fgt": 0.5,
+      "p5a_bwt": -0.5,
+      "p5a_epi_triggers": 21,
+      "p4b_overall_sr": 0.1667,
+      "p4b_late_sr": 0.0,
+      "p4b_late_return": 6.9832,
+      "p4b_adapt_ep": null,
+      "p4b_false_phys": 0.0,
+      "p4b_task_correct": 1.0,
+      "p4b_wm_resets": 2,
+      "p5b_sr": 0.0,
+      "p5b_return": -20.8918,
+      "p5b_fgt": 1.0,
+      "p5b_epi_triggers": 37,
+      "wear_late_sr": 0.0,
+      "wear_phys_detected": 1.0,
+      "theorem1_dual_bound_ok": true,
+      "bounds_a": {
+        "n_epi": 168.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 1.0,
+        "log_det_bound": 1074.7403311599905,
+        "trace_bound": 14211.085306754743,
+        "min_bound": 1074.7403311599905,
+        "satisfied": 1.0
+      },
+      "bounds_b": {
+        "n_epi": 201.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 2.0,
+        "log_det_bound": 1442.303707663558,
+        "trace_bound": 16324.330721694861,
+        "min_bound": 1442.303707663558,
+        "satisfied": 1.0
+      }
+    },
+    {
+      "seed": 0,
+      "method": "Task-Error-Only",
+      "p1_late_sr": 1.0,
+      "p2_late_sr": 0.3333,
+      "p3_sr": 0.8333,
+      "pre_p4_eval_a": 1.0,
+      "pre_p4_eval_b": 1.0,
+      "p4a_overall_sr": 0.2778,
+      "p4a_early_return": -28.2841,
+      "p4a_late_sr": 1.0,
+      "p4a_late_return": 8.1456,
+      "p4a_adapt_ep": 15,
+      "p4a_phys_detected": 0.0,
+      "p4a_paused_steps": 0,
+      "p5a_sr": 1.0,
+      "p5a_return": 10.2007,
+      "p5a_fgt": 0.0,
+      "p5a_bwt": 0.0,
+      "p5a_epi_triggers": 0,
+      "p4b_overall_sr": 0.8333,
+      "p4b_late_sr": 1.0,
+      "p4b_late_return": 10.2223,
+      "p4b_adapt_ep": 6,
+      "p4b_false_phys": 0.0,
+      "p4b_task_correct": 1.0,
+      "p4b_wm_resets": 0,
+      "p5b_sr": 1.0,
+      "p5b_return": 8.7463,
+      "p5b_fgt": 0.0,
+      "p5b_epi_triggers": 0,
+      "wear_late_sr": 0.0,
+      "wear_phys_detected": 0.0,
+      "theorem1_dual_bound_ok": true,
+      "bounds_a": {
+        "n_epi": 180.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 2.0,
+        "log_det_bound": 1442.303707663558,
+        "trace_bound": 16324.330721694861,
+        "min_bound": 1442.303707663558,
+        "satisfied": 1.0
+      },
+      "bounds_b": {
+        "n_epi": 139.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 2.0,
+        "log_det_bound": 1442.303707663558,
+        "trace_bound": 16324.330721694861,
+        "min_bound": 1442.303707663558,
+        "satisfied": 1.0
+      }
+    },
+    {
+      "seed": 0,
+      "method": "Global-Reset",
+      "p1_late_sr": 1.0,
+      "p2_late_sr": 0.3333,
+      "p3_sr": 0.8333,
+      "pre_p4_eval_a": 1.0,
+      "pre_p4_eval_b": 1.0,
+      "p4a_overall_sr": 0.3889,
+      "p4a_early_return": -26.3239,
+      "p4a_late_sr": 1.0,
+      "p4a_late_return": 8.6788,
+      "p4a_adapt_ep": 14,
+      "p4a_phys_detected": 1.0,
+      "p4a_paused_steps": 65,
+      "p5a_sr": 0.0,
+      "p5a_return": -0.0386,
+      "p5a_fgt": 1.0,
+      "p5a_bwt": -1.0,
+      "p5a_epi_triggers": 27,
+      "p4b_overall_sr": 0.3889,
+      "p4b_late_sr": 1.0,
+      "p4b_late_return": 8.1823,
+      "p4b_adapt_ep": 13,
+      "p4b_false_phys": 0.0,
+      "p4b_task_correct": 1.0,
+      "p4b_wm_resets": 0,
+      "p5b_sr": 1.0,
+      "p5b_return": 7.2923,
+      "p5b_fgt": 0.0,
+      "p5b_epi_triggers": 30,
+      "wear_late_sr": 0.0,
+      "wear_phys_detected": 1.0,
+      "theorem1_dual_bound_ok": true,
+      "bounds_a": {
+        "n_epi": 242.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 3.0,
+        "log_det_bound": 1809.8670841671253,
+        "trace_bound": 18437.576136634976,
+        "min_bound": 1809.8670841671253,
+        "satisfied": 1.0
+      },
+      "bounds_b": {
+        "n_epi": 238.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 3.0,
+        "log_det_bound": 1809.8670841671253,
+        "trace_bound": 18437.576136634976,
+        "min_bound": 1809.8670841671253,
+        "satisfied": 1.0
+      }
+    },
+    {
+      "seed": 0,
+      "method": "CAWM-Style",
+      "p1_late_sr": 1.0,
+      "p2_late_sr": 0.3333,
+      "p3_sr": 0.8333,
+      "pre_p4_eval_a": 1.0,
+      "pre_p4_eval_b": 1.0,
+      "p4a_overall_sr": 0.3889,
+      "p4a_early_return": -23.825,
+      "p4a_late_sr": 1.0,
+      "p4a_late_return": 8.5877,
+      "p4a_adapt_ep": 11,
+      "p4a_phys_detected": 1.0,
+      "p4a_paused_steps": 90,
+      "p5a_sr": 0.25,
+      "p5a_return": 2.8721,
+      "p5a_fgt": 0.75,
+      "p5a_bwt": -0.75,
+      "p5a_epi_triggers": 27,
+      "p4b_overall_sr": 0.0,
+      "p4b_late_sr": 0.0,
+      "p4b_late_return": -9.2113,
+      "p4b_adapt_ep": null,
+      "p4b_false_phys": 0.0,
+      "p4b_task_correct": 0.0,
+      "p4b_wm_resets": 0,
+      "p5b_sr": 1.0,
+      "p5b_return": 10.0466,
+      "p5b_fgt": 0.0,
+      "p5b_epi_triggers": 0,
+      "wear_late_sr": 0.5,
+      "wear_phys_detected": 1.0,
+      "theorem1_dual_bound_ok": true,
+      "bounds_a": {
+        "n_epi": 239.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 3.0,
+        "log_det_bound": 1809.8670841671253,
+        "trace_bound": 18437.576136634976,
+        "min_bound": 1809.8670841671253,
+        "satisfied": 1.0
+      },
+      "bounds_b": {
+        "n_epi": 96.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 0.0,
+        "log_det_bound": 707.1769546564232,
+        "trace_bound": 12097.839891814627,
+        "min_bound": 707.1769546564232,
+        "satisfied": 1.0
+      }
+    },
+    {
+      "seed": 0,
+      "method": "EWC-Style",
+      "p1_late_sr": 1.0,
+      "p2_late_sr": 0.3333,
+      "p3_sr": 0.8333,
+      "pre_p4_eval_a": 1.0,
+      "pre_p4_eval_b": 1.0,
+      "p4a_overall_sr": 0.0556,
+      "p4a_early_return": -38.377,
+      "p4a_late_sr": 0.0,
+      "p4a_late_return": -9.2209,
+      "p4a_adapt_ep": null,
+      "p4a_phys_detected": 0.0,
+      "p4a_paused_steps": 0,
+      "p5a_sr": 1.0,
+      "p5a_return": 10.8492,
+      "p5a_fgt": 0.0,
+      "p5a_bwt": 0.0,
+      "p5a_epi_triggers": 0,
+      "p4b_overall_sr": 0.0,
+      "p4b_late_sr": 0.0,
+      "p4b_late_return": -8.6912,
+      "p4b_adapt_ep": null,
+      "p4b_false_phys": 0.0,
+      "p4b_task_correct": 0.0,
+      "p4b_wm_resets": 0,
+      "p5b_sr": 1.0,
+      "p5b_return": 9.6486,
+      "p5b_fgt": 0.0,
+      "p5b_epi_triggers": 0,
+      "wear_late_sr": 0.0,
+      "wear_phys_detected": 0.0,
+      "theorem1_dual_bound_ok": true,
+      "bounds_a": {
+        "n_epi": 103.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 0.0,
+        "log_det_bound": 707.1769546564232,
+        "trace_bound": 12097.839891814627,
+        "min_bound": 707.1769546564232,
+        "satisfied": 1.0
+      },
+      "bounds_b": {
+        "n_epi": 96.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 0.0,
+        "log_det_bound": 707.1769546564232,
+        "trace_bound": 12097.839891814627,
+        "min_bound": 707.1769546564232,
+        "satisfied": 1.0
+      }
+    },
+    {
+      "seed": 0,
+      "method": "Same-Info-Simple",
+      "p1_late_sr": 1.0,
+      "p2_late_sr": 0.3333,
+      "p3_sr": 0.8333,
+      "pre_p4_eval_a": 1.0,
+      "pre_p4_eval_b": 1.0,
+      "p4a_overall_sr": 0.5556,
+      "p4a_early_return": -24.6871,
+      "p4a_late_sr": 1.0,
+      "p4a_late_return": 8.3872,
+      "p4a_adapt_ep": 10,
+      "p4a_phys_detected": 1.0,
+      "p4a_paused_steps": 30,
+      "p5a_sr": 0.75,
+      "p5a_return": 8.1897,
+      "p5a_fgt": 0.25,
+      "p5a_bwt": -0.25,
+      "p5a_epi_triggers": 0,
+      "p4b_overall_sr": 0.0556,
+      "p4b_late_sr": 1.0,
+      "p4b_late_return": 8.9565,
+      "p4b_adapt_ep": null,
+      "p4b_false_phys": 0.0,
+      "p4b_task_correct": 1.0,
+      "p4b_wm_resets": 0,
+      "p5b_sr": 0.0,
+      "p5b_return": -4.919,
+      "p5b_fgt": 1.0,
+      "p5b_epi_triggers": 0,
+      "wear_late_sr": 0.1667,
+      "wear_phys_detected": 1.0,
+      "theorem1_dual_bound_ok": true,
+      "bounds_a": {
+        "n_epi": 102.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 0.0,
+        "log_det_bound": 707.1769546564232,
+        "trace_bound": 12097.839891814627,
+        "min_bound": 707.1769546564232,
+        "satisfied": 1.0
+      },
+      "bounds_b": {
+        "n_epi": 96.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 0.0,
+        "log_det_bound": 707.1769546564232,
+        "trace_bound": 12097.839891814627,
+        "min_bound": 707.1769546564232,
+        "satisfied": 1.0
+      }
+    },
+    {
+      "seed": 0,
+      "method": "Abl-No-DeltaProprio",
+      "p1_late_sr": 0.6667,
+      "p2_late_sr": 0.3333,
+      "p3_sr": 0.0,
+      "pre_p4_eval_a": 0.0,
+      "pre_p4_eval_b": 0.0,
+      "p4a_overall_sr": 0.0556,
+      "p4a_early_return": -33.7309,
+      "p4a_late_sr": 0.375,
+      "p4a_late_return": -0.3711,
+      "p4a_adapt_ep": null,
+      "p4a_phys_detected": 1.0,
+      "p4a_paused_steps": 41,
+      "p5a_sr": 1.0,
+      "p5a_return": 11.2927,
+      "p5a_fgt": 0.0,
+      "p5a_bwt": 1.0,
+      "p5a_epi_triggers": 0,
+      "p4b_overall_sr": 0.7778,
+      "p4b_late_sr": 1.0,
+      "p4b_late_return": 10.3471,
+      "p4b_adapt_ep": 6,
+      "p4b_false_phys": 0.0,
+      "p4b_task_correct": 1.0,
+      "p4b_wm_resets": 0,
+      "p5b_sr": 1.0,
+      "p5b_return": 9.6519,
+      "p5b_fgt": 0.0,
+      "p5b_epi_triggers": 0,
+      "wear_late_sr": 0.0,
+      "wear_phys_detected": 1.0,
+      "theorem1_dual_bound_ok": true,
+      "bounds_a": {
+        "n_epi": 187.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 6.0,
+        "log_det_bound": 2912.5572136778273,
+        "trace_bound": 24777.312381455326,
+        "min_bound": 2912.5572136778273,
+        "satisfied": 1.0
+      },
+      "bounds_b": {
+        "n_epi": 85.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 1.0,
+        "log_det_bound": 1074.7403311599905,
+        "trace_bound": 14211.085306754743,
+        "min_bound": 1074.7403311599905,
+        "satisfied": 1.0
+      }
+    },
+    {
+      "seed": 0,
+      "method": "Abl-No-Pause-Dream",
+      "p1_late_sr": 1.0,
+      "p2_late_sr": 0.3333,
+      "p3_sr": 0.8333,
+      "pre_p4_eval_a": 1.0,
+      "pre_p4_eval_b": 1.0,
+      "p4a_overall_sr": 0.1111,
+      "p4a_early_return": -23.3343,
+      "p4a_late_sr": 0.875,
+      "p4a_late_return": 6.8487,
+      "p4a_adapt_ep": null,
+      "p4a_phys_detected": 1.0,
+      "p4a_paused_steps": 0,
+      "p5a_sr": 1.0,
+      "p5a_return": 11.343,
+      "p5a_fgt": 0.0,
+      "p5a_bwt": 0.0,
+      "p5a_epi_triggers": 0,
+      "p4b_overall_sr": 0.8333,
+      "p4b_late_sr": 1.0,
+      "p4b_late_return": 10.2223,
+      "p4b_adapt_ep": 6,
+      "p4b_false_phys": 0.0,
+      "p4b_task_correct": 1.0,
+      "p4b_wm_resets": 0,
+      "p5b_sr": 1.0,
+      "p5b_return": 8.7463,
+      "p5b_fgt": 0.0,
+      "p5b_epi_triggers": 0,
+      "wear_late_sr": 0.3333,
+      "wear_phys_detected": 1.0,
+      "theorem1_dual_bound_ok": true,
+      "bounds_a": {
+        "n_epi": 195.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 3.0,
+        "log_det_bound": 1809.8670841671253,
+        "trace_bound": 18437.576136634976,
+        "min_bound": 1809.8670841671253,
+        "satisfied": 1.0
+      },
+      "bounds_b": {
+        "n_epi": 139.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 2.0,
+        "log_det_bound": 1442.303707663558,
+        "trace_bound": 16324.330721694861,
+        "min_bound": 1442.303707663558,
+        "satisfied": 1.0
+      }
+    },
+    {
+      "seed": 0,
+      "method": "Abl-Inflate-Only",
+      "p1_late_sr": 1.0,
+      "p2_late_sr": 0.3333,
+      "p3_sr": 0.8333,
+      "pre_p4_eval_a": 1.0,
+      "pre_p4_eval_b": 1.0,
+      "p4a_overall_sr": 0.5556,
+      "p4a_early_return": -36.3511,
+      "p4a_late_sr": 1.0,
+      "p4a_late_return": 8.5779,
+      "p4a_adapt_ep": 9,
+      "p4a_phys_detected": 1.0,
+      "p4a_paused_steps": 87,
+      "p5a_sr": 0.0,
+      "p5a_return": -9.1329,
+      "p5a_fgt": 1.0,
+      "p5a_bwt": -1.0,
+      "p5a_epi_triggers": 0,
+      "p4b_overall_sr": 0.3889,
+      "p4b_late_sr": 1.0,
+      "p4b_late_return": 10.6285,
+      "p4b_adapt_ep": 14,
+      "p4b_false_phys": 1.0,
+      "p4b_task_correct": 0.0,
+      "p4b_wm_resets": 1,
+      "p5b_sr": 0.0,
+      "p5b_return": 1.8489,
+      "p5b_fgt": 1.0,
+      "p5b_epi_triggers": 0,
+      "wear_late_sr": 0.1667,
+      "wear_phys_detected": 1.0,
+      "theorem1_dual_bound_ok": true,
+      "bounds_a": {
+        "n_epi": 139.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 1.0,
+        "log_det_bound": 1074.7403311599905,
+        "trace_bound": 14211.085306754743,
+        "min_bound": 1074.7403311599905,
+        "satisfied": 1.0
+      },
+      "bounds_b": {
+        "n_epi": 191.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 4.0,
+        "log_det_bound": 2177.4304606706924,
+        "trace_bound": 20550.821551575093,
+        "min_bound": 2177.4304606706924,
+        "satisfied": 1.0
+      }
+    },
+    {
+      "seed": 0,
+      "method": "Abl-Global-Only",
+      "p1_late_sr": 1.0,
+      "p2_late_sr": 0.3333,
+      "p3_sr": 0.8333,
+      "pre_p4_eval_a": 1.0,
+      "pre_p4_eval_b": 1.0,
+      "p4a_overall_sr": 0.2222,
+      "p4a_early_return": -25.1778,
+      "p4a_late_sr": 1.0,
+      "p4a_late_return": 8.0342,
+      "p4a_adapt_ep": 16,
+      "p4a_phys_detected": 1.0,
+      "p4a_paused_steps": 70,
+      "p5a_sr": 1.0,
+      "p5a_return": 10.8366,
+      "p5a_fgt": 0.0,
+      "p5a_bwt": 0.0,
+      "p5a_epi_triggers": 27,
+      "p4b_overall_sr": 0.7222,
+      "p4b_late_sr": 1.0,
+      "p4b_late_return": 10.1414,
+      "p4b_adapt_ep": 8,
+      "p4b_false_phys": 0.0,
+      "p4b_task_correct": 1.0,
+      "p4b_wm_resets": 0,
+      "p5b_sr": 1.0,
+      "p5b_return": 9.2119,
+      "p5b_fgt": 0.0,
+      "p5b_epi_triggers": 30,
+      "wear_late_sr": 0.3333,
+      "wear_phys_detected": 1.0,
+      "theorem1_dual_bound_ok": true,
+      "bounds_a": {
+        "n_epi": 259.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 3.0,
+        "log_det_bound": 1809.8670841671253,
+        "trace_bound": 18437.576136634976,
+        "min_bound": 1809.8670841671253,
+        "satisfied": 1.0
+      },
+      "bounds_b": {
+        "n_epi": 213.0,
+        "n_sm_updates": 1050.0,
+        "n_resets": 2.0,
+        "log_det_bound": 1442.303707663558,
+        "trace_bound": 16324.330721694861,
+        "min_bound": 1442.303707663558,
+        "satisfied": 1.0
+      }
+    }
+  ],
+  "aggregated": {
+    "summary": {
+      "Ours": {
+        "n_seeds": 1,
+        "theorem1_violations": 0,
+        "pre_p4_eval_a": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "pre_p4_eval_b": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_overall_sr": {
+          "mean": 0.3889,
+          "std": 0.0,
+          "ci_low": 0.3889,
+          "ci_high": 0.3889,
+          "n": 1
+        },
+        "p4a_early_return": {
+          "mean": -36.6461,
+          "std": 0.0,
+          "ci_low": -36.6461,
+          "ci_high": -36.6461,
+          "n": 1
+        },
+        "p4a_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_late_return": {
+          "mean": 7.3231,
+          "std": 0.0,
+          "ci_low": 7.3231,
+          "ci_high": 7.3231,
+          "n": 1
+        },
+        "p4a_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_paused_steps": {
+          "mean": 94.0,
+          "std": 0.0,
+          "ci_low": 94.0,
+          "ci_high": 94.0,
+          "n": 1
+        },
+        "p5a_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5a_return": {
+          "mean": 10.7135,
+          "std": 0.0,
+          "ci_low": 10.7135,
+          "ci_high": 10.7135,
+          "n": 1
+        },
+        "p5a_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5a_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_overall_sr": {
+          "mean": 0.8333,
+          "std": 0.0,
+          "ci_low": 0.8333,
+          "ci_high": 0.8333,
+          "n": 1
+        },
+        "p4b_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_late_return": {
+          "mean": 10.2223,
+          "std": 0.0,
+          "ci_low": 10.2223,
+          "ci_high": 10.2223,
+          "n": 1
+        },
+        "p4b_false_phys": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_task_correct": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_wm_resets": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5b_return": {
+          "mean": 8.7463,
+          "std": 0.0,
+          "ci_low": 8.7463,
+          "ci_high": 8.7463,
+          "n": 1
+        },
+        "p5b_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_late_sr": {
+          "mean": 0.3333,
+          "std": 0.0,
+          "ci_low": 0.3333,
+          "ci_high": 0.3333,
+          "n": 1
+        },
+        "wear_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 12.0
+        },
+        "p4b_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 6.0
+        }
+      },
+      "No-Dream": {
+        "n_seeds": 1,
+        "theorem1_violations": 0,
+        "pre_p4_eval_a": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "pre_p4_eval_b": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4a_overall_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4a_early_return": {
+          "mean": -28.4416,
+          "std": 0.0,
+          "ci_low": -28.4416,
+          "ci_high": -28.4416,
+          "n": 1
+        },
+        "p4a_late_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4a_late_return": {
+          "mean": -37.0808,
+          "std": 0.0,
+          "ci_low": -37.0808,
+          "ci_high": -37.0808,
+          "n": 1
+        },
+        "p4a_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_paused_steps": {
+          "mean": 270.0,
+          "std": 0.0,
+          "ci_low": 270.0,
+          "ci_high": 270.0,
+          "n": 1
+        },
+        "p5a_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5a_return": {
+          "mean": 2.5333,
+          "std": 0.0,
+          "ci_low": 2.5333,
+          "ci_high": 2.5333,
+          "n": 1
+        },
+        "p5a_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5a_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_overall_sr": {
+          "mean": 0.3333,
+          "std": 0.0,
+          "ci_low": 0.3333,
+          "ci_high": 0.3333,
+          "n": 1
+        },
+        "p4b_late_sr": {
+          "mean": 0.125,
+          "std": 0.0,
+          "ci_low": 0.125,
+          "ci_high": 0.125,
+          "n": 1
+        },
+        "p4b_late_return": {
+          "mean": -6.0262,
+          "std": 0.0,
+          "ci_low": -6.0262,
+          "ci_high": -6.0262,
+          "n": 1
+        },
+        "p4b_false_phys": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_task_correct": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_wm_resets": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_return": {
+          "mean": -2.5195,
+          "std": 0.0,
+          "ci_low": -2.5195,
+          "ci_high": -2.5195,
+          "n": 1
+        },
+        "p5b_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_late_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_adapt_ep": {
+          "adapted_rate": 0.0,
+          "mean_ep_when_adapted": null
+        },
+        "p4b_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 8.0
+        }
+      },
+      "Naive-Dream": {
+        "n_seeds": 1,
+        "theorem1_violations": 0,
+        "pre_p4_eval_a": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "pre_p4_eval_b": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_overall_sr": {
+          "mean": 0.0556,
+          "std": 0.0,
+          "ci_low": 0.0556,
+          "ci_high": 0.0556,
+          "n": 1
+        },
+        "p4a_early_return": {
+          "mean": -38.907,
+          "std": 0.0,
+          "ci_low": -38.907,
+          "ci_high": -38.907,
+          "n": 1
+        },
+        "p4a_late_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4a_late_return": {
+          "mean": -23.0014,
+          "std": 0.0,
+          "ci_low": -23.0014,
+          "ci_high": -23.0014,
+          "n": 1
+        },
+        "p4a_phys_detected": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4a_paused_steps": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5a_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5a_return": {
+          "mean": 10.6794,
+          "std": 0.0,
+          "ci_low": 10.6794,
+          "ci_high": 10.6794,
+          "n": 1
+        },
+        "p5a_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5a_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_overall_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_late_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_late_return": {
+          "mean": -8.1476,
+          "std": 0.0,
+          "ci_low": -8.1476,
+          "ci_high": -8.1476,
+          "n": 1
+        },
+        "p4b_false_phys": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_task_correct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_wm_resets": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5b_return": {
+          "mean": 10.1705,
+          "std": 0.0,
+          "ci_low": 10.1705,
+          "ci_high": 10.1705,
+          "n": 1
+        },
+        "p5b_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_late_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_phys_detected": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4a_adapt_ep": {
+          "adapted_rate": 0.0,
+          "mean_ep_when_adapted": null
+        },
+        "p4b_adapt_ep": {
+          "adapted_rate": 0.0,
+          "mean_ep_when_adapted": null
+        }
+      },
+      "Always-Reset-WM": {
+        "n_seeds": 1,
+        "theorem1_violations": 0,
+        "pre_p4_eval_a": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "pre_p4_eval_b": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_overall_sr": {
+          "mean": 0.3333,
+          "std": 0.0,
+          "ci_low": 0.3333,
+          "ci_high": 0.3333,
+          "n": 1
+        },
+        "p4a_early_return": {
+          "mean": -32.7679,
+          "std": 0.0,
+          "ci_low": -32.7679,
+          "ci_high": -32.7679,
+          "n": 1
+        },
+        "p4a_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_late_return": {
+          "mean": 7.9237,
+          "std": 0.0,
+          "ci_low": 7.9237,
+          "ci_high": 7.9237,
+          "n": 1
+        },
+        "p4a_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_paused_steps": {
+          "mean": 117.0,
+          "std": 0.0,
+          "ci_low": 117.0,
+          "ci_high": 117.0,
+          "n": 1
+        },
+        "p5a_sr": {
+          "mean": 0.5,
+          "std": 0.0,
+          "ci_low": 0.5,
+          "ci_high": 0.5,
+          "n": 1
+        },
+        "p5a_return": {
+          "mean": 2.3067,
+          "std": 0.0,
+          "ci_low": 2.3067,
+          "ci_high": 2.3067,
+          "n": 1
+        },
+        "p5a_fgt": {
+          "mean": 0.5,
+          "std": 0.0,
+          "ci_low": 0.5,
+          "ci_high": 0.5,
+          "n": 1
+        },
+        "p5a_epi_triggers": {
+          "mean": 21.0,
+          "std": 0.0,
+          "ci_low": 21.0,
+          "ci_high": 21.0,
+          "n": 1
+        },
+        "p4b_overall_sr": {
+          "mean": 0.1667,
+          "std": 0.0,
+          "ci_low": 0.1667,
+          "ci_high": 0.1667,
+          "n": 1
+        },
+        "p4b_late_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_late_return": {
+          "mean": 6.9832,
+          "std": 0.0,
+          "ci_low": 6.9832,
+          "ci_high": 6.9832,
+          "n": 1
+        },
+        "p4b_false_phys": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_task_correct": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_wm_resets": {
+          "mean": 2.0,
+          "std": 0.0,
+          "ci_low": 2.0,
+          "ci_high": 2.0,
+          "n": 1
+        },
+        "p5b_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_return": {
+          "mean": -20.8918,
+          "std": 0.0,
+          "ci_low": -20.8918,
+          "ci_high": -20.8918,
+          "n": 1
+        },
+        "p5b_fgt": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5b_epi_triggers": {
+          "mean": 37.0,
+          "std": 0.0,
+          "ci_low": 37.0,
+          "ci_high": 37.0,
+          "n": 1
+        },
+        "wear_late_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 14.0
+        },
+        "p4b_adapt_ep": {
+          "adapted_rate": 0.0,
+          "mean_ep_when_adapted": null
+        }
+      },
+      "Task-Error-Only": {
+        "n_seeds": 1,
+        "theorem1_violations": 0,
+        "pre_p4_eval_a": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "pre_p4_eval_b": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_overall_sr": {
+          "mean": 0.2778,
+          "std": 0.0,
+          "ci_low": 0.2778,
+          "ci_high": 0.2778,
+          "n": 1
+        },
+        "p4a_early_return": {
+          "mean": -28.2841,
+          "std": 0.0,
+          "ci_low": -28.2841,
+          "ci_high": -28.2841,
+          "n": 1
+        },
+        "p4a_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_late_return": {
+          "mean": 8.1456,
+          "std": 0.0,
+          "ci_low": 8.1456,
+          "ci_high": 8.1456,
+          "n": 1
+        },
+        "p4a_phys_detected": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4a_paused_steps": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5a_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5a_return": {
+          "mean": 10.2007,
+          "std": 0.0,
+          "ci_low": 10.2007,
+          "ci_high": 10.2007,
+          "n": 1
+        },
+        "p5a_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5a_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_overall_sr": {
+          "mean": 0.8333,
+          "std": 0.0,
+          "ci_low": 0.8333,
+          "ci_high": 0.8333,
+          "n": 1
+        },
+        "p4b_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_late_return": {
+          "mean": 10.2223,
+          "std": 0.0,
+          "ci_low": 10.2223,
+          "ci_high": 10.2223,
+          "n": 1
+        },
+        "p4b_false_phys": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_task_correct": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_wm_resets": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5b_return": {
+          "mean": 8.7463,
+          "std": 0.0,
+          "ci_low": 8.7463,
+          "ci_high": 8.7463,
+          "n": 1
+        },
+        "p5b_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_late_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_phys_detected": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4a_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 15.0
+        },
+        "p4b_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 6.0
+        }
+      },
+      "Global-Reset": {
+        "n_seeds": 1,
+        "theorem1_violations": 0,
+        "pre_p4_eval_a": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "pre_p4_eval_b": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_overall_sr": {
+          "mean": 0.3889,
+          "std": 0.0,
+          "ci_low": 0.3889,
+          "ci_high": 0.3889,
+          "n": 1
+        },
+        "p4a_early_return": {
+          "mean": -26.3239,
+          "std": 0.0,
+          "ci_low": -26.3239,
+          "ci_high": -26.3239,
+          "n": 1
+        },
+        "p4a_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_late_return": {
+          "mean": 8.6788,
+          "std": 0.0,
+          "ci_low": 8.6788,
+          "ci_high": 8.6788,
+          "n": 1
+        },
+        "p4a_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_paused_steps": {
+          "mean": 65.0,
+          "std": 0.0,
+          "ci_low": 65.0,
+          "ci_high": 65.0,
+          "n": 1
+        },
+        "p5a_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5a_return": {
+          "mean": -0.0386,
+          "std": 0.0,
+          "ci_low": -0.0386,
+          "ci_high": -0.0386,
+          "n": 1
+        },
+        "p5a_fgt": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5a_epi_triggers": {
+          "mean": 27.0,
+          "std": 0.0,
+          "ci_low": 27.0,
+          "ci_high": 27.0,
+          "n": 1
+        },
+        "p4b_overall_sr": {
+          "mean": 0.3889,
+          "std": 0.0,
+          "ci_low": 0.3889,
+          "ci_high": 0.3889,
+          "n": 1
+        },
+        "p4b_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_late_return": {
+          "mean": 8.1823,
+          "std": 0.0,
+          "ci_low": 8.1823,
+          "ci_high": 8.1823,
+          "n": 1
+        },
+        "p4b_false_phys": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_task_correct": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_wm_resets": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5b_return": {
+          "mean": 7.2923,
+          "std": 0.0,
+          "ci_low": 7.2923,
+          "ci_high": 7.2923,
+          "n": 1
+        },
+        "p5b_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_epi_triggers": {
+          "mean": 30.0,
+          "std": 0.0,
+          "ci_low": 30.0,
+          "ci_high": 30.0,
+          "n": 1
+        },
+        "wear_late_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 14.0
+        },
+        "p4b_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 13.0
+        }
+      },
+      "CAWM-Style": {
+        "n_seeds": 1,
+        "theorem1_violations": 0,
+        "pre_p4_eval_a": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "pre_p4_eval_b": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_overall_sr": {
+          "mean": 0.3889,
+          "std": 0.0,
+          "ci_low": 0.3889,
+          "ci_high": 0.3889,
+          "n": 1
+        },
+        "p4a_early_return": {
+          "mean": -23.825,
+          "std": 0.0,
+          "ci_low": -23.825,
+          "ci_high": -23.825,
+          "n": 1
+        },
+        "p4a_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_late_return": {
+          "mean": 8.5877,
+          "std": 0.0,
+          "ci_low": 8.5877,
+          "ci_high": 8.5877,
+          "n": 1
+        },
+        "p4a_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_paused_steps": {
+          "mean": 90.0,
+          "std": 0.0,
+          "ci_low": 90.0,
+          "ci_high": 90.0,
+          "n": 1
+        },
+        "p5a_sr": {
+          "mean": 0.25,
+          "std": 0.0,
+          "ci_low": 0.25,
+          "ci_high": 0.25,
+          "n": 1
+        },
+        "p5a_return": {
+          "mean": 2.8721,
+          "std": 0.0,
+          "ci_low": 2.8721,
+          "ci_high": 2.8721,
+          "n": 1
+        },
+        "p5a_fgt": {
+          "mean": 0.75,
+          "std": 0.0,
+          "ci_low": 0.75,
+          "ci_high": 0.75,
+          "n": 1
+        },
+        "p5a_epi_triggers": {
+          "mean": 27.0,
+          "std": 0.0,
+          "ci_low": 27.0,
+          "ci_high": 27.0,
+          "n": 1
+        },
+        "p4b_overall_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_late_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_late_return": {
+          "mean": -9.2113,
+          "std": 0.0,
+          "ci_low": -9.2113,
+          "ci_high": -9.2113,
+          "n": 1
+        },
+        "p4b_false_phys": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_task_correct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_wm_resets": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5b_return": {
+          "mean": 10.0466,
+          "std": 0.0,
+          "ci_low": 10.0466,
+          "ci_high": 10.0466,
+          "n": 1
+        },
+        "p5b_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_late_sr": {
+          "mean": 0.5,
+          "std": 0.0,
+          "ci_low": 0.5,
+          "ci_high": 0.5,
+          "n": 1
+        },
+        "wear_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 11.0
+        },
+        "p4b_adapt_ep": {
+          "adapted_rate": 0.0,
+          "mean_ep_when_adapted": null
+        }
+      },
+      "EWC-Style": {
+        "n_seeds": 1,
+        "theorem1_violations": 0,
+        "pre_p4_eval_a": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "pre_p4_eval_b": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_overall_sr": {
+          "mean": 0.0556,
+          "std": 0.0,
+          "ci_low": 0.0556,
+          "ci_high": 0.0556,
+          "n": 1
+        },
+        "p4a_early_return": {
+          "mean": -38.377,
+          "std": 0.0,
+          "ci_low": -38.377,
+          "ci_high": -38.377,
+          "n": 1
+        },
+        "p4a_late_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4a_late_return": {
+          "mean": -9.2209,
+          "std": 0.0,
+          "ci_low": -9.2209,
+          "ci_high": -9.2209,
+          "n": 1
+        },
+        "p4a_phys_detected": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4a_paused_steps": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5a_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5a_return": {
+          "mean": 10.8492,
+          "std": 0.0,
+          "ci_low": 10.8492,
+          "ci_high": 10.8492,
+          "n": 1
+        },
+        "p5a_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5a_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_overall_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_late_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_late_return": {
+          "mean": -8.6912,
+          "std": 0.0,
+          "ci_low": -8.6912,
+          "ci_high": -8.6912,
+          "n": 1
+        },
+        "p4b_false_phys": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_task_correct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_wm_resets": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5b_return": {
+          "mean": 9.6486,
+          "std": 0.0,
+          "ci_low": 9.6486,
+          "ci_high": 9.6486,
+          "n": 1
+        },
+        "p5b_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_late_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_phys_detected": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4a_adapt_ep": {
+          "adapted_rate": 0.0,
+          "mean_ep_when_adapted": null
+        },
+        "p4b_adapt_ep": {
+          "adapted_rate": 0.0,
+          "mean_ep_when_adapted": null
+        }
+      },
+      "Same-Info-Simple": {
+        "n_seeds": 1,
+        "theorem1_violations": 0,
+        "pre_p4_eval_a": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "pre_p4_eval_b": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_overall_sr": {
+          "mean": 0.5556,
+          "std": 0.0,
+          "ci_low": 0.5556,
+          "ci_high": 0.5556,
+          "n": 1
+        },
+        "p4a_early_return": {
+          "mean": -24.6871,
+          "std": 0.0,
+          "ci_low": -24.6871,
+          "ci_high": -24.6871,
+          "n": 1
+        },
+        "p4a_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_late_return": {
+          "mean": 8.3872,
+          "std": 0.0,
+          "ci_low": 8.3872,
+          "ci_high": 8.3872,
+          "n": 1
+        },
+        "p4a_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_paused_steps": {
+          "mean": 30.0,
+          "std": 0.0,
+          "ci_low": 30.0,
+          "ci_high": 30.0,
+          "n": 1
+        },
+        "p5a_sr": {
+          "mean": 0.75,
+          "std": 0.0,
+          "ci_low": 0.75,
+          "ci_high": 0.75,
+          "n": 1
+        },
+        "p5a_return": {
+          "mean": 8.1897,
+          "std": 0.0,
+          "ci_low": 8.1897,
+          "ci_high": 8.1897,
+          "n": 1
+        },
+        "p5a_fgt": {
+          "mean": 0.25,
+          "std": 0.0,
+          "ci_low": 0.25,
+          "ci_high": 0.25,
+          "n": 1
+        },
+        "p5a_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_overall_sr": {
+          "mean": 0.0556,
+          "std": 0.0,
+          "ci_low": 0.0556,
+          "ci_high": 0.0556,
+          "n": 1
+        },
+        "p4b_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_late_return": {
+          "mean": 8.9565,
+          "std": 0.0,
+          "ci_low": 8.9565,
+          "ci_high": 8.9565,
+          "n": 1
+        },
+        "p4b_false_phys": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_task_correct": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_wm_resets": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_return": {
+          "mean": -4.919,
+          "std": 0.0,
+          "ci_low": -4.919,
+          "ci_high": -4.919,
+          "n": 1
+        },
+        "p5b_fgt": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5b_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_late_sr": {
+          "mean": 0.1667,
+          "std": 0.0,
+          "ci_low": 0.1667,
+          "ci_high": 0.1667,
+          "n": 1
+        },
+        "wear_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 10.0
+        },
+        "p4b_adapt_ep": {
+          "adapted_rate": 0.0,
+          "mean_ep_when_adapted": null
+        }
+      },
+      "Abl-No-DeltaProprio": {
+        "n_seeds": 1,
+        "theorem1_violations": 0,
+        "pre_p4_eval_a": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "pre_p4_eval_b": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4a_overall_sr": {
+          "mean": 0.0556,
+          "std": 0.0,
+          "ci_low": 0.0556,
+          "ci_high": 0.0556,
+          "n": 1
+        },
+        "p4a_early_return": {
+          "mean": -33.7309,
+          "std": 0.0,
+          "ci_low": -33.7309,
+          "ci_high": -33.7309,
+          "n": 1
+        },
+        "p4a_late_sr": {
+          "mean": 0.375,
+          "std": 0.0,
+          "ci_low": 0.375,
+          "ci_high": 0.375,
+          "n": 1
+        },
+        "p4a_late_return": {
+          "mean": -0.3711,
+          "std": 0.0,
+          "ci_low": -0.3711,
+          "ci_high": -0.3711,
+          "n": 1
+        },
+        "p4a_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_paused_steps": {
+          "mean": 41.0,
+          "std": 0.0,
+          "ci_low": 41.0,
+          "ci_high": 41.0,
+          "n": 1
+        },
+        "p5a_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5a_return": {
+          "mean": 11.2927,
+          "std": 0.0,
+          "ci_low": 11.2927,
+          "ci_high": 11.2927,
+          "n": 1
+        },
+        "p5a_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5a_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_overall_sr": {
+          "mean": 0.7778,
+          "std": 0.0,
+          "ci_low": 0.7778,
+          "ci_high": 0.7778,
+          "n": 1
+        },
+        "p4b_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_late_return": {
+          "mean": 10.3471,
+          "std": 0.0,
+          "ci_low": 10.3471,
+          "ci_high": 10.3471,
+          "n": 1
+        },
+        "p4b_false_phys": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_task_correct": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_wm_resets": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5b_return": {
+          "mean": 9.6519,
+          "std": 0.0,
+          "ci_low": 9.6519,
+          "ci_high": 9.6519,
+          "n": 1
+        },
+        "p5b_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_late_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_adapt_ep": {
+          "adapted_rate": 0.0,
+          "mean_ep_when_adapted": null
+        },
+        "p4b_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 6.0
+        }
+      },
+      "Abl-No-Pause-Dream": {
+        "n_seeds": 1,
+        "theorem1_violations": 0,
+        "pre_p4_eval_a": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "pre_p4_eval_b": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_overall_sr": {
+          "mean": 0.1111,
+          "std": 0.0,
+          "ci_low": 0.1111,
+          "ci_high": 0.1111,
+          "n": 1
+        },
+        "p4a_early_return": {
+          "mean": -23.3343,
+          "std": 0.0,
+          "ci_low": -23.3343,
+          "ci_high": -23.3343,
+          "n": 1
+        },
+        "p4a_late_sr": {
+          "mean": 0.875,
+          "std": 0.0,
+          "ci_low": 0.875,
+          "ci_high": 0.875,
+          "n": 1
+        },
+        "p4a_late_return": {
+          "mean": 6.8487,
+          "std": 0.0,
+          "ci_low": 6.8487,
+          "ci_high": 6.8487,
+          "n": 1
+        },
+        "p4a_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_paused_steps": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5a_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5a_return": {
+          "mean": 11.343,
+          "std": 0.0,
+          "ci_low": 11.343,
+          "ci_high": 11.343,
+          "n": 1
+        },
+        "p5a_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5a_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_overall_sr": {
+          "mean": 0.8333,
+          "std": 0.0,
+          "ci_low": 0.8333,
+          "ci_high": 0.8333,
+          "n": 1
+        },
+        "p4b_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_late_return": {
+          "mean": 10.2223,
+          "std": 0.0,
+          "ci_low": 10.2223,
+          "ci_high": 10.2223,
+          "n": 1
+        },
+        "p4b_false_phys": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_task_correct": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_wm_resets": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5b_return": {
+          "mean": 8.7463,
+          "std": 0.0,
+          "ci_low": 8.7463,
+          "ci_high": 8.7463,
+          "n": 1
+        },
+        "p5b_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_late_sr": {
+          "mean": 0.3333,
+          "std": 0.0,
+          "ci_low": 0.3333,
+          "ci_high": 0.3333,
+          "n": 1
+        },
+        "wear_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_adapt_ep": {
+          "adapted_rate": 0.0,
+          "mean_ep_when_adapted": null
+        },
+        "p4b_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 6.0
+        }
+      },
+      "Abl-Inflate-Only": {
+        "n_seeds": 1,
+        "theorem1_violations": 0,
+        "pre_p4_eval_a": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "pre_p4_eval_b": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_overall_sr": {
+          "mean": 0.5556,
+          "std": 0.0,
+          "ci_low": 0.5556,
+          "ci_high": 0.5556,
+          "n": 1
+        },
+        "p4a_early_return": {
+          "mean": -36.3511,
+          "std": 0.0,
+          "ci_low": -36.3511,
+          "ci_high": -36.3511,
+          "n": 1
+        },
+        "p4a_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_late_return": {
+          "mean": 8.5779,
+          "std": 0.0,
+          "ci_low": 8.5779,
+          "ci_high": 8.5779,
+          "n": 1
+        },
+        "p4a_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_paused_steps": {
+          "mean": 87.0,
+          "std": 0.0,
+          "ci_low": 87.0,
+          "ci_high": 87.0,
+          "n": 1
+        },
+        "p5a_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5a_return": {
+          "mean": -9.1329,
+          "std": 0.0,
+          "ci_low": -9.1329,
+          "ci_high": -9.1329,
+          "n": 1
+        },
+        "p5a_fgt": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5a_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_overall_sr": {
+          "mean": 0.3889,
+          "std": 0.0,
+          "ci_low": 0.3889,
+          "ci_high": 0.3889,
+          "n": 1
+        },
+        "p4b_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_late_return": {
+          "mean": 10.6285,
+          "std": 0.0,
+          "ci_low": 10.6285,
+          "ci_high": 10.6285,
+          "n": 1
+        },
+        "p4b_false_phys": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_task_correct": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_wm_resets": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5b_sr": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_return": {
+          "mean": 1.8489,
+          "std": 0.0,
+          "ci_low": 1.8489,
+          "ci_high": 1.8489,
+          "n": 1
+        },
+        "p5b_fgt": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5b_epi_triggers": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "wear_late_sr": {
+          "mean": 0.1667,
+          "std": 0.0,
+          "ci_low": 0.1667,
+          "ci_high": 0.1667,
+          "n": 1
+        },
+        "wear_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 9.0
+        },
+        "p4b_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 14.0
+        }
+      },
+      "Abl-Global-Only": {
+        "n_seeds": 1,
+        "theorem1_violations": 0,
+        "pre_p4_eval_a": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "pre_p4_eval_b": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_overall_sr": {
+          "mean": 0.2222,
+          "std": 0.0,
+          "ci_low": 0.2222,
+          "ci_high": 0.2222,
+          "n": 1
+        },
+        "p4a_early_return": {
+          "mean": -25.1778,
+          "std": 0.0,
+          "ci_low": -25.1778,
+          "ci_high": -25.1778,
+          "n": 1
+        },
+        "p4a_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_late_return": {
+          "mean": 8.0342,
+          "std": 0.0,
+          "ci_low": 8.0342,
+          "ci_high": 8.0342,
+          "n": 1
+        },
+        "p4a_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_paused_steps": {
+          "mean": 70.0,
+          "std": 0.0,
+          "ci_low": 70.0,
+          "ci_high": 70.0,
+          "n": 1
+        },
+        "p5a_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5a_return": {
+          "mean": 10.8366,
+          "std": 0.0,
+          "ci_low": 10.8366,
+          "ci_high": 10.8366,
+          "n": 1
+        },
+        "p5a_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5a_epi_triggers": {
+          "mean": 27.0,
+          "std": 0.0,
+          "ci_low": 27.0,
+          "ci_high": 27.0,
+          "n": 1
+        },
+        "p4b_overall_sr": {
+          "mean": 0.7222,
+          "std": 0.0,
+          "ci_low": 0.7222,
+          "ci_high": 0.7222,
+          "n": 1
+        },
+        "p4b_late_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_late_return": {
+          "mean": 10.1414,
+          "std": 0.0,
+          "ci_low": 10.1414,
+          "ci_high": 10.1414,
+          "n": 1
+        },
+        "p4b_false_phys": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p4b_task_correct": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4b_wm_resets": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_sr": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p5b_return": {
+          "mean": 9.2119,
+          "std": 0.0,
+          "ci_low": 9.2119,
+          "ci_high": 9.2119,
+          "n": 1
+        },
+        "p5b_fgt": {
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "n": 1
+        },
+        "p5b_epi_triggers": {
+          "mean": 30.0,
+          "std": 0.0,
+          "ci_low": 30.0,
+          "ci_high": 30.0,
+          "n": 1
+        },
+        "wear_late_sr": {
+          "mean": 0.3333,
+          "std": 0.0,
+          "ci_low": 0.3333,
+          "ci_high": 0.3333,
+          "n": 1
+        },
+        "wear_phys_detected": {
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "n": 1
+        },
+        "p4a_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 16.0
+        },
+        "p4b_adapt_ep": {
+          "adapted_rate": 1.0,
+          "mean_ep_when_adapted": 8.0
+        }
+      }
+    },
+    "holm_primary_tests": [
+      {
+        "id": "H1_p4a_sr_vs_naive_dream",
+        "method_a": "Ours",
+        "method_b": "Naive-Dream",
+        "metric": "p4a_late_sr",
+        "status": "complete",
+        "n_pairs": 1,
+        "mean_a": 1.0,
+        "mean_b": 0.0,
+        "mean_diff": 1.0,
+        "raw_p": 1.0,
+        "holm_p": 1.0,
+        "significant_005": false
+      },
+      {
+        "id": "H2_p4b_sr_vs_always_reset_wm",
+        "method_a": "Ours",
+        "method_b": "Always-Reset-WM",
+        "metric": "p4b_late_sr",
+        "status": "complete",
+        "n_pairs": 1,
+        "mean_a": 1.0,
+        "mean_b": 0.0,
+        "mean_diff": 1.0,
+        "raw_p": 1.0,
+        "holm_p": 1.0,
+        "significant_005": false
+      },
+      {
+        "id": "H3_p5a_epi_vs_global_reset",
+        "method_a": "Ours",
+        "method_b": "Global-Reset",
+        "metric": "p5a_epi_triggers",
+        "status": "complete",
+        "n_pairs": 1,
+        "mean_a": 0.0,
+        "mean_b": 27.0,
+        "mean_diff": -27.0,
+        "raw_p": 1.0,
+        "holm_p": 1.0,
+        "significant_005": false
+      },
+      {
+        "id": "H4_p5a_sr_vs_cawm",
+        "method_a": "Ours",
+        "method_b": "CAWM-Style",
+        "metric": "p5a_sr",
+        "status": "complete",
+        "n_pairs": 1,
+        "mean_a": 1.0,
+        "mean_b": 0.25,
+        "mean_diff": 0.75,
+        "raw_p": 1.0,
+        "holm_p": 1.0,
+        "significant_005": false
+      },
+      {
+        "id": "H5_p4a_sr_vs_ewc",
+        "method_a": "Ours",
+        "method_b": "EWC-Style",
+        "metric": "p4a_late_sr",
+        "status": "complete",
+        "n_pairs": 1,
+        "mean_a": 1.0,
+        "mean_b": 0.0,
+        "mean_diff": 1.0,
+        "raw_p": 1.0,
+        "holm_p": 1.0,
+        "significant_005": false
+      },
+      {
+        "id": "H6_p5a_sr_vs_same_info",
+        "method_a": "Ours",
+        "method_b": "Same-Info-Simple",
+        "metric": "p5a_sr",
+        "status": "complete",
+        "n_pairs": 1,
+        "mean_a": 1.0,
+        "mean_b": 0.75,
+        "mean_diff": 0.25,
+        "raw_p": 1.0,
+        "holm_p": 1.0,
+        "significant_005": false
+      }
+    ]
+  },
+  "diagnostics": {
+    "poison_phase_diagram": {
+      "angle_0": {
+        "H_0": -8.7044,
+        "H_2": 8.3227,
+        "H_4": 7.2611,
+        "H_6": 5.3284
+      },
+      "angle_45": {
+        "H_0": -22.8871,
+        "H_2": -9.1441,
+        "H_4": -9.6099,
+        "H_6": -10.4135
+      },
+      "angle_90": {
+        "H_0": -32.48,
+        "H_2": -27.1578,
+        "H_4": -27.3557,
+        "H_6": -27.5716
+      },
+      "angle_135": {
+        "H_0": -48.3877,
+        "H_2": -50.9508,
+        "H_4": -45.1708,
+        "H_6": -45.2177
+      },
+      "angle_170": {
+        "H_0": -72.3442,
+        "H_2": -68.0886,
+        "H_4": -70.5913,
+        "H_6": -70.6736
+      }
+    },
+    "triage_roc_auc": {
+      "with_delta_proprio": {
+        "e_dyn_auc_p4a_vs_steady": 1.0,
+        "e_dyn_auc_p4a_vs_p4b": 1.0,
+        "e_dyn_auc_p4b_vs_steady": 0.4578,
+        "e_task_auc_p4a_vs_p4b": 0.1067,
+        "e_task_auc_p4b_vs_steady": 0.9941,
+        "mean_e_dyn_steady": 0.02705,
+        "mean_e_dyn_p4a": 0.24515,
+        "mean_e_dyn_p4b": 0.02562
+      },
+      "without_delta_proprio": {
+        "e_dyn_auc_p4a_vs_steady": 1.0,
+        "e_dyn_auc_p4a_vs_p4b": 1.0,
+        "e_dyn_auc_p4b_vs_steady": 0.3644,
+        "e_task_auc_p4a_vs_p4b": 0.1146,
+        "e_task_auc_p4b_vs_steady": 0.9965,
+        "mean_e_dyn_steady": 0.03192,
+        "mean_e_dyn_p4a": 0.10896,
+        "mean_e_dyn_p4b": 0.0224
+      }
+    },
+    "dim_scaling_collateral": {
+      "d_16": {
+        "global_collateral_wakeups": 15.0,
+        "rank1_collateral_wakeups": 0.0
+      },
+      "d_24": {
+        "global_collateral_wakeups": 23.0,
+        "rank1_collateral_wakeups": 0.0
+      },
+      "d_32": {
+        "global_collateral_wakeups": 31.0,
+        "rank1_collateral_wakeups": 0.0
+      },
+      "d_48": {
+        "global_collateral_wakeups": 47.0,
+        "rank1_collateral_wakeups": 0.0
+      }
+    },
+    "overlap_boundary_scan": {
+      "rho_0.0": {
+        "p4a_late_sr": 1.0,
+        "p5a_sr": 1.0,
+        "p5a_epi_triggers": 0.0
+      },
+      "rho_0.2": {
+        "p4a_late_sr": 0.0,
+        "p5a_sr": 0.0,
+        "p5a_epi_triggers": 0.0
+      },
+      "rho_0.4": {
+        "p4a_late_sr": 0.875,
+        "p5a_sr": 0.0,
+        "p5a_epi_triggers": 2.0
+      },
+      "rho_0.6": {
+        "p4a_late_sr": 1.0,
+        "p5a_sr": 0.0,
+        "p5a_epi_triggers": 7.0
+      },
+      "rho_0.8": {
+        "p4a_late_sr": 1.0,
+        "p5a_sr": 0.0,
+        "p5a_epi_triggers": 3.0
+      }
+    }
+  }
+}
