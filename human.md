@@ -8,9 +8,10 @@
 
 - **项目目标**：冲刺机器学习/机器人顶会（**NeurIPS 2027** 预计 5 月截稿，或 **CoRL 2027** 预计 6 月截稿，按 ICML/NeurIPS 机理标准打磨）——**非平稳物理环境下的隐空间世界模型意外分诊与子空间定向自进化 VLA**。
 - **核心痛点与解法（大白话）**：多任务机器人在现实里遇到视觉看不出来的物理变化（桌面变滑、物体变重、执行器偏转）或任务要求暗变时，护旧方法（大回放池、`EWC`）会把过时物理锁死改不动，而清库方法（`CAWM` 按时间清空回放池、全局重置）会把其他没变的老技能一锅端忘光。我们给机器人加上**手感变化（$\Delta\text{proprio}$）+ 物理/任务双通道分诊 + 轨迹正交基子空间选择性遗忘与定向秩一协方差重置**，做到只修坏掉的那一小块，不伤其他老本领。
-- **当前进度**：**第 0 步（真文献查重 + 5080 上 SimVLA/SmolVLA 完整 400 回合 LIBERO 复现）和第 1 步（纯 CPU 2D 50 正式种子验证 + 机理显微镜实验）已全部完成**；现已进入 **第 2 步（通用 `envs/libero_drift.py` 已就位并过单测，正准备在 5080 上跑 `SimVLA` `seed=0` 隐蔽物理漂移与特征重叠度 $\rho$ 探针）**。
+- **当前进度**：**第 0 步（真文献查重 + 5080 上 SimVLA/SmolVLA 完整 400 回合 LIBERO 复现）和第 1 步（纯 CPU 2D 50 正式种子验证 + 机理显微镜实验）已全部完成**；现处于 **第 2 步复测阶段**——5080 已完成首轮 `SimVLA` `seed=0` 45 回合探针诊断（原始结果归档在 [results/probe_libero_simvla_seed0.json](results/probe_libero_simvla_seed0.json)），并在真实 3D 轨迹上验证了两大机制升级（跨任务不变纯本体感觉物理残差 + 无监督截断白化），已写入 [envs/libero_drift.py](envs/libero_drift.py) 并通过 18 项单测，准备在 5080 上跑第 2 轮 `seed=0` 验收复测。
 - **最直接可用的结果**：
   - 5080 LIBERO 完整复现基线（4 套件 × 40 任务 × 10 回合 = 400 回合）：**SimVLA 377/400 (94.25%)**（Spatial 95 / Object 97 / Goal 93 / 10 长时程 92）、**SmolVLA 340/400 (85.0%)**（Spatial 86 / Object 91 / Goal 90 / 10 73）
+  - 5080 首轮 `SimVLA` `seed=0` 探针与真实轨迹本地验证：[results/probe_libero_simvla_seed0_report.md](results/probe_libero_simvla_seed0_report.md)（实测 `SmolVLM-500M` 隐特征 960 维、峰值显存 3.16 GB；剥离视觉改用纯本体感觉后单步 `P4a vs Task B` AUC 从 `0.5898` 升至 **`0.9716`**，无监督 PCA 截断白化将同桌面两任务留出区分度提至 **`0.9836`**、选择比 **`9.42×`**）
   - 2025–2026 真文献查重表与基线定位：[docs/literature_check.md](docs/literature_check.md)
   - 50 正式种子验证数据：[results/formal_2d_1to50.json](results/formal_2d_1to50.json)（`Ours` P4a `0.71` / P5a `0.65` / P5a 额外唤醒 `0.2` / P4b `0.90` / P5b `0.68`，定理 1 全程 **0/650 违反**；对比 `Naive-Dream` P4a `0.09`、`EWC` P4a `0.10`、`CAWM` P5a `0.08` 且唤醒 `36.1`、`Global-Reset` P5a `0.15` 且唤醒 `34.9`，6 项锁定 Holm 主检验 5 项 $p = 0.0006$ 极显著）
   - 16 种子梦境/真机步数比机理数据：[results/diag_dream_ratio_1to16.json](results/diag_dream_ratio_1to16.json)（高梦境比 `D=140` 时 `Ours` P4a 升至 `1.00`，同时也诚实查明同步轻量更新下停梦相对不停梦无显著优势，真正核心驱动力是双通道分诊与轨迹正交基子空间定向遗忘）
@@ -34,10 +35,10 @@
 - **根目录**：`human.md`（本文件）、[README.md](README.md)（速览）、[AGENTS.md](AGENTS.md)（给 AI 看的工程与统计红线）。
 - **`docs/`**：[idea.md](docs/idea.md)（问题、完整数学规格与理论蓝图）、[literature_check.md](docs/literature_check.md)（11 篇 2024–2026 真文献查重与底座选型）、[roadmap.md](docs/roadmap.md)（五阶段进度）、[rsi_protocol.md](docs/rsi_protocol.md)（实验账本与停机协议）。
 - **`src/`**：[latent_triage.py](src/latent_triage.py)（通用逆协方差、分诊器、正交基子空间回放池）、[tiny_world_model.py](src/tiny_world_model.py)（纯 NumPy 2 隐层 SiLU 世界模型与解析 BPTT 梦境微调）、[stats_utils.py](src/stats_utils.py)（精确符号翻转检验、Holm 校正、bootstrap CI、FGT/BWT）。
-- **`envs/`**：[push2d_drift.py](envs/push2d_drift.py)（2D 连续物理双漂移环境）、[libero_drift.py](envs/libero_drift.py)（MuJoCo/LIBERO 隐蔽物理漂移包装器、$\Delta\text{proprio}$ 提取与重叠度 $\rho$ 测量）。
+- **`envs/`**：[push2d_drift.py](envs/push2d_drift.py)（2D 连续物理双漂移环境）、[libero_drift.py](envs/libero_drift.py)（MuJoCo/LIBERO 隐蔽摩擦/质量/关节阻尼/重力/动作漂移包装器、跨任务不变本体感觉物理检测器 `ProprioKinematicsResidual` 与无监督截断白化器 `WhitenedSubspaceProjector`）。
 - **`benchmarks/`**：[bench_2d_cpu.py](benchmarks/bench_2d_cpu.py)（2D 五阶段 9 主方法 + 4 消融 + 4 组机理显微镜）、[diag_dream_ratio.py](benchmarks/diag_dream_ratio.py)（梦境/真机步数比边界实验）。
-- **`tests/`**：[test_latent_triage.py](tests/test_latent_triage.py)（10 项理论与梯度回归测试）、[test_libero_drift.py](tests/test_libero_drift.py)（5 项 MuJoCo 漂移与背景中心化单测）。
-- **`results/`**：冻结的 2D 试跑与 50 种子正式实验 JSON。
+- **`tests/`**：[test_latent_triage.py](tests/test_latent_triage.py)（10 项理论与梯度回归测试）、[test_libero_drift.py](tests/test_libero_drift.py)（8 项 MuJoCo 漂移、纯本体感觉分诊与截断白化单测）。
+- **`results/`**：冻结的 2D 试跑、50 种子正式实验 JSON 以及 5080 首轮 `SimVLA` `seed=0` 探针诊断证据。
 - **`paper/`**：[plot_style.py](paper/plot_style.py)（纯嵌入式 Type 1 Times 矢量图样式）。
 
 ---
@@ -63,6 +64,8 @@
 | 定理 1 椭圆势能与无 $\log T$ 迹双上界核验 | [src/latent_triage.py](src/latent_triage.py) $\to$ `LatentSurpriseTriage.theoretical_dual_bounds` |
 | 子空间回放衰减 $\|Q^\top \bar{z}_i\|_2^2$（分离 `w_dyn`/`w_task`） | [src/latent_triage.py](src/latent_triage.py) $\to$ `WeightedReplayBuffer.apply_subspace_decay` |
 | 梦境多步展开反向传播（Analytic BPTT） | [src/tiny_world_model.py](src/tiny_world_model.py) $\to$ `LatentWorldModelAndPolicy.dream_policy_step` |
+| 跨任务不变 3D 物理残差（纯本体感觉） | [envs/libero_drift.py](envs/libero_drift.py) $\to$ `ProprioKinematicsResidual` |
+| 3D 同桌面公共背景截断白化投影器 | [envs/libero_drift.py](envs/libero_drift.py) $\to$ `WhitenedSubspaceProjector` |
 | 锁定 Holm-Bonferroni 主检验家族 | [benchmarks/bench_2d_cpu.py](benchmarks/bench_2d_cpu.py) $\to$ `LOCKED_HOLM_FAMILY` |
 
 ---
@@ -72,11 +75,11 @@
 ### 环境依赖（Windows PowerShell 5.1，Python 命令为 `py -3`）
 仅需标准科学计算包：`numpy`、`pytest`（目前开发机为 Python 3.13 + numpy 2.4 + pytest 9.1，纯 CPU 零 GPU 即可跑通第 1 步全套）。
 
-### 最小测试命令（预期：< 1 秒，15 passed）
+### 最小测试命令（预期：< 1 秒，18 passed）
 ```powershell
 py -3 -B -m pytest tests/ -v
 ```
-**跑对了应该看到**：15 项全部 `PASSED`，覆盖定理 1 双上界 0 违反、全局重置 $M(d-1)$ 下界、BPTT 有限差分精确梯度、指纹防覆盖、禁止试跑/正式混跑，以及 `envs/libero_drift.py` 的 MuJoCo 幂等物理漂移与背景中心化重叠度测试。
+**跑对了应该看到**：18 项全部 `PASSED`，覆盖定理 1 双上界 0 违反、全局重置 $M(d-1)$ 下界、BPTT 有限差分精确梯度、指纹防覆盖、禁止试跑/正式混跑，以及 `envs/libero_drift.py` 的 MuJoCo 幂等物理漂移（含关节阻尼与重力负载）、纯本体感觉物理分诊与截断白化测试。
 
 ### 最小可运行试跑命令（预期：~40 秒，单种子 `seed=0`）
 ```powershell
@@ -94,7 +97,7 @@ py -3 -B benchmarks/bench_2d_cpu.py --seeds 1..50 --include-ablations --run-diag
 | --- | --- | --- |
 | **第 0 步（文献查重与底座复现）** | 已完成 | 查重无撞车；5080 已复现 LIBERO 400 回合：**SimVLA 94.25%**（主力）+ **SmolVLA 85.0%**（跨骨干） |
 | **第 1 步（2D 纯 CPU 50 种子验证）** | 已完成 | 痛点实锤、5/6 锁定主检验 $p = 0.0006$、定理 1 全程 0 违反；已明确停梦边界 |
-| **第 2 步（LIBERO 信号探针，`seed=0`）** | **进行中** | `envs/libero_drift.py` 已就位；在 5080 上测 `SimVLA` 隐蔽物理掉分幅度、$\Delta\text{proprio}$ 物理残差 ROC-AUC 与真实特征重叠度 $\rho$ |
+| **第 2 步（LIBERO 信号探针，`seed=0`）** | **第 2 轮复测** | 首轮探针已查明双支路解耦与截断白化根因并升级 `envs/libero_drift.py`；在 5080 上复测关节阻尼/推拉摩擦掉分、严格同场景 P4b 分诊与指令 token 隔离度 |
 | **第 3 步（LIBERO 冻结方案与检验家族）** | 待启动 | 批准 `seed=0` 全基线跑通与写死的 Holm 清单后，才在 5080/4090 上放行正式多种子 |
 
 ### 常见坑与四条不能踩的红线
@@ -105,4 +108,4 @@ py -3 -B benchmarks/bench_2d_cpu.py --seeds 1..50 --include-ablations --run-diag
 - **红线 4**：匿名补充打包必须用 `py -3 -B` 禁写 `.pyc` 并做全量二进制路径扫描。
 
 ### 给新窗口 AI 的开场白
-> 请先依次阅读 `AGENTS.md`、`human.md`、`docs/idea.md`、`docs/literature_check.md`、`docs/roadmap.md` 和 `docs/rsi_protocol.md`。当前已完成第 0 步（文献查重 + 5080 复现 LIBERO 400 回合：SimVLA 94.25%、SmolVLA 85.0%）、第 1 步（2D 50 种子验证）及通用 `envs/libero_drift.py` 封装，请继续推进第 2 步：基于 `SimVLA` 与 `envs/libero_drift.py` 完成 `seed=0` 隐蔽物理漂移信号探针与特征重叠度 $\rho$ 报告。
+> 请先依次阅读 `AGENTS.md`、`human.md`、`docs/idea.md`、`docs/literature_check.md`、`docs/roadmap.md` 和 `docs/rsi_protocol.md`。当前已完成第 0 步（文献查重 + 5080 复现 LIBERO 400 回合：SimVLA 94.25%、SmolVLA 85.0%）、第 1 步（2D 50 种子验证）、第 2 步首轮 5080 `SimVLA` 诊断（已归档 `results/probe_libero_simvla_seed0.json`）以及 `envs/libero_drift.py` 3D 双支路解耦与白化升级，请继续推进第 2 步第 2 轮 `seed=0` 复测验收。

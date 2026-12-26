@@ -10,4 +10,6 @@ checkpoints/
 *.pth
 *.ckpt
 *.safetensors
+*.pkl.gz
+results/*.zip
 .DS_Store

@@ -2,7 +2,7 @@
 
 ## 当前状态快照
 
-- **所处阶段**：**第 0 步（真文献查重 + 5080 双 VLA 底座完整 400 回合 LIBERO 复现）与第 1 步（纯 CPU 2D 50 种子验证与机理实验）均已彻底完成**，现已进入 **第 2 步（LIBERO 隐蔽物理漂移包装器已就位，正启动 5080 `seed=0` 信号与特征重叠度探针）**。
+- **所处阶段**：**第 0 步（真文献查重 + 5080 双 VLA 底座完整 400 回合 LIBERO 复现）与第 1 步（纯 CPU 2D 50 种子验证与机理实验）均已彻底完成**，现处于 **第 2 步（已完成 5080 首轮 `SimVLA` `seed=0` 探针诊断并在真实 3D 轨迹上验证“纯本体感觉物理残差 + 无监督截断白化”升级，即将运行第 2 轮 `seed=0` 验收复测）**。
 - **已实测复现的算力与多骨干配置**：
   - **16 GB RTX 5080（已跑通 LIBERO 4 套件 × 40 任务 × 10 回合 = 400 回合评测）**：
     - **主力底座 `SimVLA` (0.58B/0.80B, arXiv:2602.18224)**：实测 **377/400 (94.25%)**（Spatial 95 / Object 97 / Goal 93 / 10 长时程 92）；
@@ -11,9 +11,9 @@
   - **本机 8 GB RTX 4060**：纯 CPU 机理分析、单元测试与论文制图。
 - **已完成并验证的交付物**：
   - [docs/literature_check.md](literature_check.md)：12 篇 2024–2026 原文核实查重表（确认无直接撞车，锁定 4 类范式基线与双卡底座清单）。
-  - [envs/push2d_drift.py](../envs/push2d_drift.py)、[envs/libero_drift.py](../envs/libero_drift.py)（MuJoCo 隐蔽摩擦/质量/动作漂移包装器、$\Delta\text{proprio}$ 提取与重叠度 $\rho$ 测量）、[src/latent_triage.py](../src/latent_triage.py)、[src/tiny_world_model.py](../src/tiny_world_model.py)、[benchmarks/bench_2d_cpu.py](../benchmarks/bench_2d_cpu.py)、[benchmarks/diag_dream_ratio.py](../benchmarks/diag_dream_ratio.py)。
-  - [tests/test_latent_triage.py](../tests/test_latent_triage.py) 与 [tests/test_libero_drift.py](../tests/test_libero_drift.py)：共 **15 项**理论与工程测试全绿。
-  - 冻结数据：[results/pilot_2d_seed0.json](../results/pilot_2d_seed0.json)、[results/formal_2d_1to50.json](../results/formal_2d_1to50.json)（50 正式种子 × 13 方法 = 650 次运行，定理 1 全程 **0 违反**）、[results/diag_dream_ratio_1to16.json](../results/diag_dream_ratio_1to16.json)（16 正式种子梦境/真机步数比边界实验）。
+  - [envs/push2d_drift.py](../envs/push2d_drift.py)、[envs/libero_drift.py](../envs/libero_drift.py)（MuJoCo 隐蔽摩擦/质量/关节阻尼/重力负载/动作漂移包装器、跨任务不变本体感觉物理检测器 `ProprioKinematicsResidual` 与无监督截断白化器 `WhitenedSubspaceProjector`）、[src/latent_triage.py](../src/latent_triage.py)、[src/tiny_world_model.py](../src/tiny_world_model.py)、[benchmarks/bench_2d_cpu.py](../benchmarks/bench_2d_cpu.py)、[benchmarks/diag_dream_ratio.py](../benchmarks/diag_dream_ratio.py)。
+  - [tests/test_latent_triage.py](../tests/test_latent_triage.py) 与 [tests/test_libero_drift.py](../tests/test_libero_drift.py)：共 **18 项**理论与工程测试全绿。
+  - 冻结数据：[results/pilot_2d_seed0.json](../results/pilot_2d_seed0.json)、[results/formal_2d_1to50.json](../results/formal_2d_1to50.json)（50 正式种子 × 13 方法 = 650 次运行，定理 1 全程 **0 违反**）、[results/diag_dream_ratio_1to16.json](../results/diag_dream_ratio_1to16.json)（16 正式种子梦境/真机步数比边界实验）、[results/probe_libero_simvla_seed0.json](../results/probe_libero_simvla_seed0.json)（5080 首轮 `SimVLA` `seed=0` 45 回合原始诊断数据与 [报告](../results/probe_libero_simvla_seed0_report.md)）。
 - **复用基础设施**：[src/stats_utils.py](../src/stats_utils.py)（精确符号翻转检验、Holm 校正、bootstrap CI、FGT/BWT）与 [paper/plot_style.py](../paper/plot_style.py)（嵌入式 Type 1 矢量图样式）。
 - **目标投稿窗口**：NeurIPS 2027（预计 2027 年 5 月截稿）或 CoRL 2027（预计 2027 年 6 月截稿），全程按 ICML / NeurIPS 机理深度标准打磨。
 
@@ -35,13 +35,18 @@
     1. 实测证明必须用**轨迹 SVD 正交基投影能量 $\|Q^\top \bar{z}_i\|_2^2$** 替代单帧最大点积，并配以**事前陌生度自然加权新样本**，才能在多维位姿任务里兼顾改得动与不伤老任务；
     2. 16 种子梦境/真机步数比实验（`D = 10, 20, 60, 140`）表明：当子空间衰减迅速清掉陈旧物理样本且轻量世界模型同步快速重训时，**停梦与不停梦在 2D 中均未检出显著差异**（$p = 0.34 \sim 1.00$；高梦境比 `D=140` 时 `Ours` 达 `1.00 / +8.50` 略高于不停梦 `0.93 / +6.10`）。因此论文故事重心聚焦于**“手感 + 双通道分诊 + 子空间正交基选择性遗忘与定向秩一重置”**，将“停梦”客观定位为高梦境比或异步重型世界模型重训期的安全保险开关，留待 3D LIBERO 进一步验证。
 
-### 第 2 步：LIBERO 隐蔽物理漂移环境与信号探针（进行中，在 5080 上执行）
-- **已完成**：实现通用包装器 [envs/libero_drift.py](../envs/libero_drift.py)（暗改 MuJoCo 摩擦/质量/动作增益与偏转、保护机械臂质量与夹爪通道、提取 $\Delta\text{proprio}$、融合隐状态与测量任务间特征重叠度 $\rho$）及 5 项本地单测 [tests/test_libero_drift.py](../tests/test_libero_drift.py)。
-- **当前要在 5080 上跑的 `seed=0` 生死探针**：
-  1. 挂接已复现的冻结 `SimVLA`（94.25%），测不同摩擦/质量/动作偏转档位下的隐蔽掉分幅度，选定真实且视觉不变的 P4a 漂移档位；
-  2. 在 `seed=0` 上对比“纯视觉特征”与“视觉特征 + $\Delta\text{proprio}$”的一步隐空间动力学残差 $e_{\text{dyn}}$ 在静稳态、P4a 突变/缓变磨损、P4b 任务切换下的 ROC-AUC；
-  3. 用 `measure_task_subspace_overlap` 实测 LIBERO 不同任务在冻结 `SimVLA` 特征空间的原始与去公共背景均值中心化重叠度 $\rho$。
-- **通过标准**：真实 3D 连续画面下，加 $\Delta\text{proprio}$ 的 $e_{\text{dyn}}$ 对摩擦/质量/增益漂移的 ROC-AUC 显著高于纯视觉，且对 P4b 误报可控；中心化后的任务间隐空间重叠度落在定向重置安全区内（或经轻量投影可分）。
+### 第 2 步：LIBERO 隐蔽物理漂移环境与信号探针（进行中，进入第 2 轮 `seed=0` 验收复测）
+- **已完成（首轮诊断与本地 3D 机理升级）**：
+  1. 在 5080 上跑通首轮 `SimVLA` `seed=0` 45 回合探针（峰值显存 3.16 GB，0 中断，归档于 [results/probe_libero_simvla_seed0.json](../results/probe_libero_simvla_seed0.json)），查明 `SimVLA` 真实接口（`SmolVLM-500M` 960 维隐特征、动作块 10 / 每 5 步重规划、23 维本体感觉全命中），确认执行器漂移（`gain=0.60, rot=45°`）在首帧像素差为 0 下令成功率从 5/5 跌至 0/5，缓变磨损跌至 3/5；同时诚实暴露三项首轮未过项（混入 VLM 特征导致 `P4a vs P4b` 仅 0.5898、同桌面去均值后重叠仍 0.6247、轻盒抓取对 0.08 摩擦/4x 质量不掉分）。
+  2. 基于首轮 45 回合真实轨迹完成根因定位与模块升级，并落地到 [envs/libero_drift.py](../envs/libero_drift.py)（18 项单测全绿）：
+     - **`ProprioKinematicsResidual`（跨任务不变纯本体感觉残差）**：在首轮真实轨迹留出回合上把单步 `P4a vs Task B` 从 `0.5898` 拉升至 **`0.9716`**，`Task B vs Task A` 名义误报降至 **`0.4175`**（零误报）；
+     - **`WhitenedSubspaceProjector`（无监督 PCA 截断正则白化）**：在首轮真实留出回合上把未见 `Task A vs Task B` 投影选择比从 `1.10×` 拉升至 **`9.42×`**（留出 AUC **`0.9836`**），真实定理 1 重置下对老任务连带扰动降为全局重置的约 1/4；
+     - 扩展 MuJoCo 原生底层物理漂移：**机械臂/铰链关节阻尼 `dof_damping_scale`** 与 **重力竖直负载 `gravity_z_scale`**。
+- **当前要在 5080 上跑的第 2 轮 `seed=0` 复测验收项**：
+  1. 测新增底层 MuJoCo 物理档位（关节阻尼、大负载/重力，并在 `LIBERO-Goal` 抽屉/推拉任务测摩擦与阻尼），补齐“非执行器”隐蔽物理掉分档位；
+  2. 在 `LIBERO-Object` 上构造**严格同场景同初态、只暗改目标指令的 P4b** 与多任务名义预热，联合验证 `ProprioKinematicsResidual`（$e_{\text{dyn}}$）与奖励/成功欠收通道（$e_{\text{task}}$）的双通道分诊；
+  3. 对比 `SimVLA` 全 token 均值池化 vs 后段文本/指令 token 池化在 `WhitenedSubspaceProjector` 下的 3D 任务隔离度与 P4a 早期触发窗口对老任务的真实连带扰动。
+- **通过标准**：至少具备执行器 + MuJoCo 底层动力学两类首帧零像素差掉分档位；`P4a vs 严格同场景 P4b` 物理通道区分度显著可靠且 P4b 误报可控；白化后真实触发子空间在留出回合上稳定隔离未变老任务。
 
 ### 第 3 步：LIBERO 双漂移五阶段基准、4 类范式强基线与统计锁定（预计 1–2 周，双卡并行）
 - **要做什么**：

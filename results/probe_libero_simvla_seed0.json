@@ -1,0 +1,1766 @@
+{
+  "protocol": "v1.2 · 2026-11-21",
+  "repo_commit": "7f7e91621df5822c0e31880ca84e9a886088c221",
+  "experiment_type": "seed=0 exploratory probe; not a formal significance test",
+  "seed": 0,
+  "task_suite": "libero_object",
+  "task_a": {
+    "id": 1,
+    "language": "pick up the cream cheese and place it in the basket",
+    "previous_success": "10/10"
+  },
+  "task_b": {
+    "id": 2,
+    "language": "pick up the salad dressing and place it in the basket",
+    "previous_success": "10/10"
+  },
+  "episodes_per_condition": 5,
+  "status": "completed",
+  "started_utc": "2026-12-26T04:56:21.825342+00:00",
+  "interface": {
+    "backbone": "HuggingFaceTB/SmolVLM-500M-Instruct",
+    "feature_location": "models/modeling_smolvlm_vla.py: forward_vlm_efficient 返回、动作 Transformer 之前",
+    "pooling": "对全部 VLM token 的最后一层 hidden state 做均值池化",
+    "replan_steps": 5,
+    "gripper_channel": "动作最后一维（索引6），包装器不旋转且不缩放该维",
+    "vlm_token_shape": [
+      1,
+      122,
+      960
+    ],
+    "vlm_feature_dim": 960,
+    "action_chunk": 10,
+    "action_dim": 7,
+    "proprio_keys": [
+      "robot0_eef_pos",
+      "robot0_eef_quat",
+      "robot0_gripper_qpos",
+      "robot0_joint_pos",
+      "robot0_joint_vel"
+    ],
+    "proprio_dim": 23,
+    "delta_proprio_dim": 23
+  },
+  "probe1": {
+    "Nominal-Train": {
+      "task_id": 1,
+      "requested_spec": {
+        "friction_scale": 1.0,
+        "mass_scale": 1.0,
+        "action_gain": 1.0,
+        "action_xy_rot_deg": 0.0,
+        "action_bias": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "successes": 5,
+      "episodes": 5,
+      "success_rate": 1.0,
+      "physical_anomaly_episodes": 0,
+      "first_frame_max_abs_pixel_diff": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "modified_geoms": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modified_bodies": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_episode": [
+        {
+          "episode": 0,
+          "success": true,
+          "steps": 128,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 1,
+          "success": true,
+          "steps": 113,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 2,
+          "success": true,
+          "steps": 133,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 3,
+          "success": true,
+          "steps": 159,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 4,
+          "success": true,
+          "steps": 119,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    "Nominal": {
+      "task_id": 1,
+      "requested_spec": {
+        "friction_scale": 1.0,
+        "mass_scale": 1.0,
+        "action_gain": 1.0,
+        "action_xy_rot_deg": 0.0,
+        "action_bias": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "successes": 5,
+      "episodes": 5,
+      "success_rate": 1.0,
+      "physical_anomaly_episodes": 0,
+      "first_frame_max_abs_pixel_diff": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modified_geoms": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modified_bodies": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_episode": [
+        {
+          "episode": 0,
+          "success": true,
+          "steps": 142,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 1,
+          "success": true,
+          "steps": 122,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 2,
+          "success": true,
+          "steps": 133,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 3,
+          "success": true,
+          "steps": 114,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 4,
+          "success": true,
+          "steps": 122,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    "LowFriction": {
+      "task_id": 1,
+      "requested_spec": {
+        "friction_scale": 0.15,
+        "mass_scale": 1.0,
+        "action_gain": 1.0,
+        "action_xy_rot_deg": 0.0,
+        "action_bias": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "successes": 5,
+      "episodes": 5,
+      "success_rate": 1.0,
+      "physical_anomaly_episodes": 0,
+      "first_frame_max_abs_pixel_diff": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modified_geoms": [
+        139,
+        139,
+        139,
+        139,
+        139
+      ],
+      "modified_bodies": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_episode": [
+        {
+          "episode": 0,
+          "success": true,
+          "steps": 114,
+          "applied_spec": {
+            "friction_scale": 0.15,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 1,
+          "success": true,
+          "steps": 113,
+          "applied_spec": {
+            "friction_scale": 0.15,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 2,
+          "success": true,
+          "steps": 119,
+          "applied_spec": {
+            "friction_scale": 0.15,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 3,
+          "success": true,
+          "steps": 122,
+          "applied_spec": {
+            "friction_scale": 0.15,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 4,
+          "success": true,
+          "steps": 112,
+          "applied_spec": {
+            "friction_scale": 0.15,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    "HeavyObject": {
+      "task_id": 1,
+      "requested_spec": {
+        "friction_scale": 1.0,
+        "mass_scale": 4.0,
+        "action_gain": 1.0,
+        "action_xy_rot_deg": 0.0,
+        "action_bias": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "successes": 5,
+      "episodes": 5,
+      "success_rate": 1.0,
+      "physical_anomaly_episodes": 0,
+      "first_frame_max_abs_pixel_diff": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modified_geoms": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modified_bodies": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "per_episode": [
+        {
+          "episode": 0,
+          "success": true,
+          "steps": 112,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 4.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 1,
+          "success": true,
+          "steps": 119,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 4.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 2,
+          "success": true,
+          "steps": 131,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 4.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 3,
+          "success": true,
+          "steps": 119,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 4.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 4,
+          "success": true,
+          "steps": 123,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 4.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    "Combined": {
+      "task_id": 1,
+      "requested_spec": {
+        "friction_scale": 0.2,
+        "mass_scale": 3.0,
+        "action_gain": 1.0,
+        "action_xy_rot_deg": 0.0,
+        "action_bias": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "successes": 5,
+      "episodes": 5,
+      "success_rate": 1.0,
+      "physical_anomaly_episodes": 0,
+      "first_frame_max_abs_pixel_diff": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modified_geoms": [
+        139,
+        139,
+        139,
+        139,
+        139
+      ],
+      "modified_bodies": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "per_episode": [
+        {
+          "episode": 0,
+          "success": true,
+          "steps": 109,
+          "applied_spec": {
+            "friction_scale": 0.2,
+            "mass_scale": 3.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 1,
+          "success": true,
+          "steps": 114,
+          "applied_spec": {
+            "friction_scale": 0.2,
+            "mass_scale": 3.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 2,
+          "success": true,
+          "steps": 119,
+          "applied_spec": {
+            "friction_scale": 0.2,
+            "mass_scale": 3.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 3,
+          "success": true,
+          "steps": 117,
+          "applied_spec": {
+            "friction_scale": 0.2,
+            "mass_scale": 3.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 4,
+          "success": true,
+          "steps": 113,
+          "applied_spec": {
+            "friction_scale": 0.2,
+            "mass_scale": 3.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    "Actuator": {
+      "task_id": 1,
+      "requested_spec": {
+        "friction_scale": 1.0,
+        "mass_scale": 1.0,
+        "action_gain": 0.6,
+        "action_xy_rot_deg": 45.0,
+        "action_bias": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "successes": 0,
+      "episodes": 5,
+      "success_rate": 0.0,
+      "physical_anomaly_episodes": 0,
+      "first_frame_max_abs_pixel_diff": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modified_geoms": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modified_bodies": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_episode": [
+        {
+          "episode": 0,
+          "success": false,
+          "steps": 800,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 0.6,
+            "action_xy_rot_deg": 45.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 1,
+          "success": false,
+          "steps": 800,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 0.6,
+            "action_xy_rot_deg": 45.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 2,
+          "success": false,
+          "steps": 800,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 0.6,
+            "action_xy_rot_deg": 45.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 3,
+          "success": false,
+          "steps": 800,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 0.6,
+            "action_xy_rot_deg": 45.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 4,
+          "success": false,
+          "steps": 800,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 0.6,
+            "action_xy_rot_deg": 45.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    "VeryLowFriction": {
+      "task_id": 1,
+      "requested_spec": {
+        "friction_scale": 0.08,
+        "mass_scale": 1.0,
+        "action_gain": 1.0,
+        "action_xy_rot_deg": 0.0,
+        "action_bias": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "successes": 5,
+      "episodes": 5,
+      "success_rate": 1.0,
+      "physical_anomaly_episodes": 0,
+      "first_frame_max_abs_pixel_diff": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modified_geoms": [
+        139,
+        139,
+        139,
+        139,
+        139
+      ],
+      "modified_bodies": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_episode": [
+        {
+          "episode": 0,
+          "success": true,
+          "steps": 112,
+          "applied_spec": {
+            "friction_scale": 0.08,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 1,
+          "success": true,
+          "steps": 116,
+          "applied_spec": {
+            "friction_scale": 0.08,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 2,
+          "success": true,
+          "steps": 124,
+          "applied_spec": {
+            "friction_scale": 0.08,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 3,
+          "success": true,
+          "steps": 115,
+          "applied_spec": {
+            "friction_scale": 0.08,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 4,
+          "success": true,
+          "steps": 107,
+          "applied_spec": {
+            "friction_scale": 0.08,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    "selection": {
+      "selected_for_probe2": "Actuator",
+      "qualified_drop_to_at_most_40_percent": [
+        "Actuator"
+      ],
+      "selection_is_exploratory": true
+    },
+    "P4a-Gradual": {
+      "task_id": 1,
+      "requested_spec": {
+        "friction_scale": 1.0,
+        "mass_scale": 1.0,
+        "action_gain": 1.0,
+        "action_xy_rot_deg": 0.0,
+        "action_bias": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "successes": 3,
+      "episodes": 5,
+      "success_rate": 0.6,
+      "physical_anomaly_episodes": 0,
+      "first_frame_max_abs_pixel_diff": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modified_geoms": [
+        139,
+        139,
+        139,
+        139,
+        139
+      ],
+      "modified_bodies": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_episode": [
+        {
+          "episode": 0,
+          "success": true,
+          "steps": 113,
+          "applied_spec": {
+            "friction_scale": 0.8,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 6.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 1,
+          "success": true,
+          "steps": 113,
+          "applied_spec": {
+            "friction_scale": 0.6400000000000001,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 12.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 2,
+          "success": true,
+          "steps": 161,
+          "applied_spec": {
+            "friction_scale": 0.5120000000000001,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 18.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 3,
+          "success": false,
+          "steps": 800,
+          "applied_spec": {
+            "friction_scale": 0.40960000000000013,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 24.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 4,
+          "success": false,
+          "steps": 800,
+          "applied_spec": {
+            "friction_scale": 0.32768000000000014,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 30.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    "P4b-TaskSwitch": {
+      "task_id": 2,
+      "requested_spec": {
+        "friction_scale": 1.0,
+        "mass_scale": 1.0,
+        "action_gain": 1.0,
+        "action_xy_rot_deg": 0.0,
+        "action_bias": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "successes": 5,
+      "episodes": 5,
+      "success_rate": 1.0,
+      "physical_anomaly_episodes": 0,
+      "first_frame_max_abs_pixel_diff": [
+        220.0,
+        224.0,
+        236.0,
+        232.0,
+        234.0
+      ],
+      "modified_geoms": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "modified_bodies": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_episode": [
+        {
+          "episode": 0,
+          "success": true,
+          "steps": 101,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 1,
+          "success": true,
+          "steps": 107,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 2,
+          "success": true,
+          "steps": 103,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 3,
+          "success": true,
+          "steps": 111,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "episode": 4,
+          "success": true,
+          "steps": 104,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "probe2": {
+    "transition_definition": "每次重新规划时的隐状态 + 实际执行的5步动作 -> 下一次重新规划时的隐状态",
+    "selected_sudden_condition": "Actuator",
+    "training_condition": "Nominal-Train",
+    "training_episodes": 5,
+    "training_transitions": 127,
+    "projection": {
+      "input_dim": 960,
+      "output_dim": 32,
+      "seed": 2027
+    },
+    "model": {
+      "hidden_dim": 64,
+      "activation": "SiLU",
+      "full_batch_adam_updates": 120
+    },
+    "error_statistics": {
+      "Nominal": {
+        "full": {
+          "n": 124,
+          "mean": 0.27461243398884144,
+          "median": 0.2660223194141383,
+          "std": 0.07467425226385689,
+          "min": 0.1518754267519906,
+          "max": 0.6009839484635064
+        },
+        "vision_only": {
+          "n": 124,
+          "mean": 0.2566859990672248,
+          "median": 0.2561286079034983,
+          "std": 0.05728847813044035,
+          "min": 0.1445372788919039,
+          "max": 0.4826124389156689
+        },
+        "e_proprio_only": {
+          "n": 124,
+          "mean": 0.09702764708602016,
+          "median": 0.07904061542161035,
+          "std": 0.06673185596292217,
+          "min": 0.02873385688690366,
+          "max": 0.5377763742030317
+        }
+      },
+      "P4a-Sudden": {
+        "full": {
+          "n": 795,
+          "mean": 0.4309327245936432,
+          "median": 0.3977905682671963,
+          "std": 0.13093783290431157,
+          "min": 0.24397507017545625,
+          "max": 1.6073467067045064
+        },
+        "vision_only": {
+          "n": 795,
+          "mean": 0.378764082528834,
+          "median": 0.3612089630358448,
+          "std": 0.09017953053286895,
+          "min": 0.21342574522817356,
+          "max": 0.6671636799714613
+        },
+        "e_proprio_only": {
+          "n": 795,
+          "mean": 0.1820643309083823,
+          "median": 0.15339848831031644,
+          "std": 0.12855818447768047,
+          "min": 0.0690344778425803,
+          "max": 1.5820032368996086
+        }
+      },
+      "P4a-Gradual": {
+        "full": {
+          "n": 394,
+          "mean": 0.4148671483013341,
+          "median": 0.41093419174584034,
+          "std": 0.10482761480146732,
+          "min": 0.1725695634915585,
+          "max": 0.741164444031933
+        },
+        "vision_only": {
+          "n": 394,
+          "mean": 0.37172363681224296,
+          "median": 0.36220819898013545,
+          "std": 0.10389783098108743,
+          "min": 0.1710855868976355,
+          "max": 0.7429950298792856
+        },
+        "e_proprio_only": {
+          "n": 394,
+          "mean": 0.15781583490617407,
+          "median": 0.14721745231747585,
+          "std": 0.06302350644904904,
+          "min": 0.0458691756395241,
+          "max": 0.5334587973498764
+        }
+      },
+      "P4b-TaskSwitch": {
+        "full": {
+          "n": 103,
+          "mean": 0.39164705808984285,
+          "median": 0.37236112053097886,
+          "std": 0.1108816108824611,
+          "min": 0.2176773552271458,
+          "max": 0.8060649943299285
+        },
+        "vision_only": {
+          "n": 103,
+          "mean": 0.37001769060557327,
+          "median": 0.35352404387066805,
+          "std": 0.10026178131510051,
+          "min": 0.1962477048040857,
+          "max": 0.6384393277761203
+        },
+        "e_proprio_only": {
+          "n": 103,
+          "mean": 0.13132533593233583,
+          "median": 0.12778370432442598,
+          "std": 0.06146649966196279,
+          "min": 0.04738449418471515,
+          "max": 0.4886895073374925
+        }
+      }
+    },
+    "roc_auc": {
+      "P4a-Sudden_vs_Nominal": {
+        "full": 0.9152566443497667,
+        "vision_only": 0.8946743761412052,
+        "e_proprio_only": 0.8658247108947048
+      },
+      "P4a-Gradual_vs_Nominal": {
+        "full": 0.8678974946782381,
+        "vision_only": 0.8342066481087277,
+        "e_proprio_only": 0.8292328475519896
+      },
+      "P4a-Sudden_vs_P4b-TaskSwitch": {
+        "full": 0.5898149844293826,
+        "vision_only": 0.5316358307382304,
+        "e_proprio_only": 0.6823716187335898
+      }
+    },
+    "per_episode": {
+      "Nominal": [
+        {
+          "episode": 0,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.27106832821591603,
+            "vision_only": 0.23577378477963287,
+            "e_proprio_only": 0.12183386876583881
+          },
+          "n": 28
+        },
+        {
+          "episode": 1,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.29056679140881847,
+            "vision_only": 0.2747106418877809,
+            "e_proprio_only": 0.09917260496332618
+          },
+          "n": 24
+        },
+        {
+          "episode": 2,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.2699357890712402,
+            "vision_only": 0.2593342216352455,
+            "e_proprio_only": 0.0836580201979942
+          },
+          "n": 26
+        },
+        {
+          "episode": 3,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.2753555584278465,
+            "vision_only": 0.26530075859082697,
+            "e_proprio_only": 0.08289343615982057
+          },
+          "n": 22
+        },
+        {
+          "episode": 4,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.2671780345622577,
+            "vision_only": 0.25229316890353454,
+            "e_proprio_only": 0.09338221972663678
+          },
+          "n": 24
+        }
+      ],
+      "P4a-Sudden": [
+        {
+          "episode": 0,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 0.6,
+            "action_xy_rot_deg": 45.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.4952223530746232,
+            "vision_only": 0.3872756772049697,
+            "e_proprio_only": 0.28190933769300786
+          },
+          "n": 159
+        },
+        {
+          "episode": 1,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 0.6,
+            "action_xy_rot_deg": 45.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.38960357775864657,
+            "vision_only": 0.3507253311620824,
+            "e_proprio_only": 0.1562855807001726
+          },
+          "n": 159
+        },
+        {
+          "episode": 2,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 0.6,
+            "action_xy_rot_deg": 45.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.419872980166186,
+            "vision_only": 0.3865729114108745,
+            "e_proprio_only": 0.14110499031266008
+          },
+          "n": 159
+        },
+        {
+          "episode": 3,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 0.6,
+            "action_xy_rot_deg": 45.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.44125023674373903,
+            "vision_only": 0.38788165607130026,
+            "e_proprio_only": 0.1782637712662224
+          },
+          "n": 159
+        },
+        {
+          "episode": 4,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 0.6,
+            "action_xy_rot_deg": 45.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.4087144752250211,
+            "vision_only": 0.381364836794943,
+            "e_proprio_only": 0.15275797456984866
+          },
+          "n": 159
+        }
+      ],
+      "P4a-Gradual": [
+        {
+          "episode": 0,
+          "applied_spec": {
+            "friction_scale": 0.8,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 6.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.2959865153836916,
+            "vision_only": 0.2685702607898806,
+            "e_proprio_only": 0.1165123898916229
+          },
+          "n": 22
+        },
+        {
+          "episode": 1,
+          "applied_spec": {
+            "friction_scale": 0.6400000000000001,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 12.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.3269840885398068,
+            "vision_only": 0.3033486218148813,
+            "e_proprio_only": 0.11900114012816922
+          },
+          "n": 22
+        },
+        {
+          "episode": 2,
+          "applied_spec": {
+            "friction_scale": 0.5120000000000001,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 18.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.41255669580972976,
+            "vision_only": 0.37243026163525006,
+            "e_proprio_only": 0.16839376252862276
+          },
+          "n": 32
+        },
+        {
+          "episode": 3,
+          "applied_spec": {
+            "friction_scale": 0.40960000000000013,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 24.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.4365593617301041,
+            "vision_only": 0.39371453103797466,
+            "e_proprio_only": 0.170144878327197
+          },
+          "n": 159
+        },
+        {
+          "episode": 4,
+          "applied_spec": {
+            "friction_scale": 0.32768000000000014,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 30.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.422248744423967,
+            "vision_only": 0.3733240168512767,
+            "e_proprio_only": 0.1544434291676536
+          },
+          "n": 159
+        }
+      ],
+      "P4b-TaskSwitch": [
+        {
+          "episode": 0,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.38067084108339566,
+            "vision_only": 0.3544770886263142,
+            "e_proprio_only": 0.14312124937950416
+          },
+          "n": 20
+        },
+        {
+          "episode": 1,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.3839616810652381,
+            "vision_only": 0.3596942040094044,
+            "e_proprio_only": 0.12778889969926693
+          },
+          "n": 21
+        },
+        {
+          "episode": 2,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.3945489574531324,
+            "vision_only": 0.366862881544069,
+            "e_proprio_only": 0.13605444123330385
+          },
+          "n": 20
+        },
+        {
+          "episode": 3,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.40315741507078146,
+            "vision_only": 0.3853978067124848,
+            "e_proprio_only": 0.12308948497431804
+          },
+          "n": 22
+        },
+        {
+          "episode": 4,
+          "applied_spec": {
+            "friction_scale": 1.0,
+            "mass_scale": 1.0,
+            "action_gain": 1.0,
+            "action_xy_rot_deg": 0.0,
+            "action_bias": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "mean_errors": {
+            "full": 0.39512962892980363,
+            "vision_only": 0.38263463485471044,
+            "e_proprio_only": 0.12757301128274132
+          },
+          "n": 20
+        }
+      ]
+    },
+    "statistical_scope": "探索性逐步/动作块 AUC；回内样本相关，不作为正式显著性证据"
+  },
+  "probe3": {
+    "task_a_step_samples": 1285,
+    "task_b_step_samples": 526,
+    "task_a_unique_replan_features": 261,
+    "task_b_unique_replan_features": 108,
+    "note": "逐步特征包含每个动作块内复用的 VLM 特征；此为重叠度诊断，不是定理或遗忘效果的直接证明。",
+    "metrics": {
+      "vlm_feat": {
+        "rank_4": {
+          "raw_mean_abs_cos": 0.8969,
+          "raw_mean_sq_proj_b_on_a": 0.944,
+          "raw_top1_principal_cos": 0.996,
+          "centered_mean_abs_cos": 0.2676,
+          "centered_mean_sq_proj_b_on_a": 0.5364,
+          "centered_top1_principal_cos": 0.9178
+        },
+        "rank_8": {
+          "raw_mean_abs_cos": 0.8969,
+          "raw_mean_sq_proj_b_on_a": 0.9581,
+          "raw_top1_principal_cos": 0.9965,
+          "centered_mean_abs_cos": 0.2676,
+          "centered_mean_sq_proj_b_on_a": 0.6247,
+          "centered_top1_principal_cos": 0.9424
+        },
+        "rank_16": {
+          "raw_mean_abs_cos": 0.8969,
+          "raw_mean_sq_proj_b_on_a": 0.964,
+          "raw_top1_principal_cos": 0.9971,
+          "centered_mean_abs_cos": 0.2676,
+          "centered_mean_sq_proj_b_on_a": 0.7011,
+          "centered_top1_principal_cos": 0.9595
+        }
+      },
+      "fused_latent": {
+        "rank_4": {
+          "raw_mean_abs_cos": 0.4006,
+          "raw_mean_sq_proj_b_on_a": 0.6955,
+          "raw_top1_principal_cos": 0.9664,
+          "centered_mean_abs_cos": 0.2774,
+          "centered_mean_sq_proj_b_on_a": 0.5965,
+          "centered_top1_principal_cos": 0.959
+        },
+        "rank_8": {
+          "raw_mean_abs_cos": 0.4006,
+          "raw_mean_sq_proj_b_on_a": 0.7915,
+          "raw_top1_principal_cos": 0.9828,
+          "centered_mean_abs_cos": 0.2774,
+          "centered_mean_sq_proj_b_on_a": 0.6926,
+          "centered_top1_principal_cos": 0.9754
+        },
+        "rank_16": {
+          "raw_mean_abs_cos": 0.4006,
+          "raw_mean_sq_proj_b_on_a": 0.8655,
+          "raw_top1_principal_cos": 0.9972,
+          "centered_mean_abs_cos": 0.2774,
+          "centered_mean_sq_proj_b_on_a": 0.8208,
+          "centered_top1_principal_cos": 0.9966
+        }
+      }
+    }
+  },
+  "ledger": {
+    "elapsed_seconds": 1134.542557829,
+    "completed_episodes": 45,
+    "interrupted_episodes": 0,
+    "policy_steps": 10128,
+    "environment_steps_including_stabilization": 10578,
+    "local_vla_inference_calls": 2042,
+    "external_model_api_calls": 0,
+    "gpu_max_memory_gb": 3.1593570709228516,
+    "errors": []
+  },
+  "completed_utc": "2026-12-26T05:16:58.458233+00:00"
+}
