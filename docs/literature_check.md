@@ -40,12 +40,13 @@
 | **EWC-LoRA** | *Revisiting Weight Regularization for Low-Rank Continual Learning* — Yaoyue Zheng et al., **arXiv:2602.17559** (ICLR 2026) | 在低秩适配（LoRA）框架下重新验证累积 Fisher 信息矩阵的弹性权重巩固（EWC），在固定参数量下缓解多任务遗忘。 | **防遗忘范式强基线**：传统权重正则默认旧物理永久正确，在 P4a 物理规律失效时会死锁过时物理权重（2D 50 种子实测 P4a 仅 0.10 vs 本方法 0.71）。 |
 | **RIFAR** | *RIFAR: Reliability-Informed and Forgetting-Aware Replay for Continual Robot Learning with World-Action Models* — Tu Lin et al., **arXiv:2610.03079** (Oct 2026) | 用世界-动作模型重建过去轨迹，并通过冻结逆动力学筛选可靠轨迹、优先回放漂移大的老任务样本，在 LIBERO 上大幅降低存储开销。 | **相关工作对比**：聚焦静态物理下的多任务增容防遗忘，不处理同一任务物理规律暗中失效时必须定向衰减旧样本的逆向冲突。 |
 
-### 4. 开源冻结 VLA 底座模型选型（适配 24G RTX 4090 + 16G RTX 5080）
+### 4. 开源冻结 VLA 底座模型选型（适配 16G RTX 5080 + 24G RTX 4090，均已在 5080 实测复现前两项）
 
-| 底座模型 | 真实出处与开源协议 | 参数量与 LIBERO 能力 | 硬件分工与冻结前向显存 |
+| 底座模型 | 真实出处与开源协议 | 参数量与实测 LIBERO 基线（40 任务 × 10 回合 = 400 回合） | 硬件分工与冻结前向显存 |
 | --- | --- | --- | --- |
-| **SmolVLA**（主力底座） | *SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics* — Mustafa Shukor et al., **arXiv:2506.01844** (Jun 2025)，Apache 2.0，Hugging Face `lerobot` | 450M，流匹配动作头，LIBERO 约 87%，原生同时支持 **LIBERO + Meta-World** | **16 GB RTX 5080 主力跑全套基线、消融与多种子**（冻结前向仅约 2–4 GB，可多路并行） |
-| **OpenVLA-OFT**（大底座跨骨干验证） | *Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success* — Moo Jin Kim, Chelsea Finn, Percy Liang, **arXiv:2502.19645** (Feb 2025) | 7B，连续动作块并行解码，Hugging Face 现成 LIBERO 权重平均约 97.1% | **24 GB RTX 4090 跑跨骨干验证**（冻结 bf16 前向不存梯度，约 15–16 GB 零量化直跑） |
+| **SimVLA**（**主力底座**） | *SimVLA: A Simple VLA Baseline for Robotic Manipulation* — Yuankai Luo et al., **arXiv:2602.18224** (Feb 2026)，HF `YuankaiLuo/SimVLA-LIBERO` | 0.58B/0.80B（`SmolVLM-500M` 感知与流匹配动作头彻底解耦）；**5080 实测 377/400 (94.25%)**：Spatial 95 / Object 97 / Goal 93 / 10 长时程 92 | **16 GB RTX 5080 主力跑全套基线、消融与多种子**（BS=8 全量训练峰值仅 ~9.3 GB，冻结前向约 2–3 GB） |
+| **SmolVLA**（**已复现第二异构骨干**） | *SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics* — Mustafa Shukor et al., **arXiv:2506.01844** (Jun 2025)，Apache 2.0，Hugging Face `lerobot` | 450M，流匹配动作头；**5080 实测 340/400 (85.0%)**：Spatial 86 / Object 91 / Goal 90 / 10 长时程 73；同时原生支持 Meta-World | **16 GB RTX 5080 跑第二跨骨干与 Meta-World 跨任务族验证**（冻结前向仅约 2–4 GB） |
+| **OpenVLA-OFT**（大底座跨骨干补充） | *Fine-Tuning Vision-Language-Action Models: Optimizing Speed and Success* — Moo Jin Kim, Chelsea Finn, Percy Liang, **arXiv:2502.19645** (Feb 2025) | 7B，连续动作块并行解码，官方开源 LIBERO 权重平均约 97.1% | **24 GB RTX 4090 跑大尺度跨骨干验证**（冻结 bf16 前向不存梯度，约 15–16 GB 零量化直跑） |
 | **$\pi_0$**（备选跨骨干验证） | *$\pi_0$: A Vision-Language-Action Flow Model for General Robot Control* — Kevin Black et al. (Physical Intelligence), **arXiv:2410.24164** (Oct 2024)，`openpi` | ~3.3B，流匹配连续动作头，LIBERO 约 92–94% | **16 GB 5080 / 24 GB 4090 均可原生 bf16 运行**（冻结前向约 7–8 GB） |
 
 ---

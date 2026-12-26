@@ -8,14 +8,15 @@
 
 - **项目目标**：冲刺机器学习/机器人顶会（**NeurIPS 2027** 预计 5 月截稿，或 **CoRL 2027** 预计 6 月截稿，按 ICML/NeurIPS 机理标准打磨）——**非平稳物理环境下的隐空间世界模型意外分诊与子空间定向自进化 VLA**。
 - **核心痛点与解法（大白话）**：多任务机器人在现实里遇到视觉看不出来的物理变化（桌面变滑、物体变重、执行器偏转）或任务要求暗变时，护旧方法（大回放池、`EWC`）会把过时物理锁死改不动，而清库方法（`CAWM` 按时间清空回放池、全局重置）会把其他没变的老技能一锅端忘光。我们给机器人加上**手感变化（$\Delta\text{proprio}$）+ 物理/任务双通道分诊 + 轨迹正交基子空间选择性遗忘与定向秩一协方差重置**，做到只修坏掉的那一小块，不伤其他老本领。
-- **当前进度**：**第 0 步（真文献查重与硬件/底座定型）和第 1 步（纯 CPU 2D 连续物理 50 正式种子验证 + 机理显微镜实验）已全部完成并过关**，下一步是 **第 2 步（上 5080/4090 跑 LIBERO 隐蔽物理漂移信号探针）**。
+- **当前进度**：**第 0 步（真文献查重 + 5080 上 SimVLA/SmolVLA 完整 400 回合 LIBERO 复现）和第 1 步（纯 CPU 2D 50 正式种子验证 + 机理显微镜实验）已全部完成**；现已进入 **第 2 步（通用 `envs/libero_drift.py` 已就位并过单测，正准备在 5080 上跑 `SimVLA` `seed=0` 隐蔽物理漂移与特征重叠度 $\rho$ 探针）**。
 - **最直接可用的结果**：
+  - 5080 LIBERO 完整复现基线（4 套件 × 40 任务 × 10 回合 = 400 回合）：**SimVLA 377/400 (94.25%)**（Spatial 95 / Object 97 / Goal 93 / 10 长时程 92）、**SmolVLA 340/400 (85.0%)**（Spatial 86 / Object 91 / Goal 90 / 10 73）
   - 2025–2026 真文献查重表与基线定位：[docs/literature_check.md](docs/literature_check.md)
   - 50 正式种子验证数据：[results/formal_2d_1to50.json](results/formal_2d_1to50.json)（`Ours` P4a `0.71` / P5a `0.65` / P5a 额外唤醒 `0.2` / P4b `0.90` / P5b `0.68`，定理 1 全程 **0/650 违反**；对比 `Naive-Dream` P4a `0.09`、`EWC` P4a `0.10`、`CAWM` P5a `0.08` 且唤醒 `36.1`、`Global-Reset` P5a `0.15` 且唤醒 `34.9`，6 项锁定 Holm 主检验 5 项 $p = 0.0006$ 极显著）
   - 16 种子梦境/真机步数比机理数据：[results/diag_dream_ratio_1to16.json](results/diag_dream_ratio_1to16.json)（高梦境比 `D=140` 时 `Ours` P4a 升至 `1.00`，同时也诚实查明同步轻量更新下停梦相对不停梦无显著优势，真正核心驱动力是双通道分诊与轨迹正交基子空间定向遗忘）
 - **已锁定算力分工**：
-  - **16 GB RTX 5080**：主力跑 **SmolVLA (450M)**（LIBERO + Meta-World 双环境多种子全基线）；
-  - **24 GB RTX 4090**：跨骨干跑 **OpenVLA-OFT (7B)** 或 **$\pi_0$ (3.3B)**（冻结前向零量化直跑）；
+  - **16 GB RTX 5080**：主力跑 **SimVLA (0.58B/0.80B，94.25%)** LIBERO 全基线与消融 + **SmolVLA (450M，85.0%)** 跨骨干与 Meta-World 验证；
+  - **24 GB RTX 4090**：补充 **OpenVLA-OFT (7B)** 或 **$\pi_0$ (3.3B)** 大底座跨骨干验证（冻结前向零量化直跑）；
   - **本机 8 GB RTX 4060**：纯 CPU 机理分析、代码调试与论文画图。
 
 ---
@@ -33,9 +34,9 @@
 - **根目录**：`human.md`（本文件）、[README.md](README.md)（速览）、[AGENTS.md](AGENTS.md)（给 AI 看的工程与统计红线）。
 - **`docs/`**：[idea.md](docs/idea.md)（问题、完整数学规格与理论蓝图）、[literature_check.md](docs/literature_check.md)（11 篇 2024–2026 真文献查重与底座选型）、[roadmap.md](docs/roadmap.md)（五阶段进度）、[rsi_protocol.md](docs/rsi_protocol.md)（实验账本与停机协议）。
 - **`src/`**：[latent_triage.py](src/latent_triage.py)（通用逆协方差、分诊器、正交基子空间回放池）、[tiny_world_model.py](src/tiny_world_model.py)（纯 NumPy 2 隐层 SiLU 世界模型与解析 BPTT 梦境微调）、[stats_utils.py](src/stats_utils.py)（精确符号翻转检验、Holm 校正、bootstrap CI、FGT/BWT）。
-- **`envs/`**：[push2d_drift.py](envs/push2d_drift.py)（2D 连续物理双漂移环境）；第 2 步将新增 `libero_drift.py`。
+- **`envs/`**：[push2d_drift.py](envs/push2d_drift.py)（2D 连续物理双漂移环境）、[libero_drift.py](envs/libero_drift.py)（MuJoCo/LIBERO 隐蔽物理漂移包装器、$\Delta\text{proprio}$ 提取与重叠度 $\rho$ 测量）。
 - **`benchmarks/`**：[bench_2d_cpu.py](benchmarks/bench_2d_cpu.py)（2D 五阶段 9 主方法 + 4 消融 + 4 组机理显微镜）、[diag_dream_ratio.py](benchmarks/diag_dream_ratio.py)（梦境/真机步数比边界实验）。
-- **`tests/`**：[test_latent_triage.py](tests/test_latent_triage.py)（9 项定理核验、梯度差分与防覆盖测试）。
+- **`tests/`**：[test_latent_triage.py](tests/test_latent_triage.py)（10 项理论与梯度回归测试）、[test_libero_drift.py](tests/test_libero_drift.py)（5 项 MuJoCo 漂移与背景中心化单测）。
 - **`results/`**：冻结的 2D 试跑与 50 种子正式实验 JSON。
 - **`paper/`**：[plot_style.py](paper/plot_style.py)（纯嵌入式 Type 1 Times 矢量图样式）。
 
@@ -71,11 +72,11 @@
 ### 环境依赖（Windows PowerShell 5.1，Python 命令为 `py -3`）
 仅需标准科学计算包：`numpy`、`pytest`（目前开发机为 Python 3.13 + numpy 2.4 + pytest 9.1，纯 CPU 零 GPU 即可跑通第 1 步全套）。
 
-### 最小测试命令（预期：< 1 秒，9 passed）
+### 最小测试命令（预期：< 1 秒，15 passed）
 ```powershell
-py -3 -B -m pytest tests/test_latent_triage.py -v
+py -3 -B -m pytest tests/ -v
 ```
-**跑对了应该看到**：9 项全部 `PASSED`，覆盖定理 1 双上界 0 违反、全局重置 $M(d-1)$ 下界、BPTT 有限差分精确梯度、指纹防覆盖与禁止试跑/正式混跑。
+**跑对了应该看到**：15 项全部 `PASSED`，覆盖定理 1 双上界 0 违反、全局重置 $M(d-1)$ 下界、BPTT 有限差分精确梯度、指纹防覆盖、禁止试跑/正式混跑，以及 `envs/libero_drift.py` 的 MuJoCo 幂等物理漂移与背景中心化重叠度测试。
 
 ### 最小可运行试跑命令（预期：~40 秒，单种子 `seed=0`）
 ```powershell
@@ -91,9 +92,9 @@ py -3 -B benchmarks/bench_2d_cpu.py --seeds 1..50 --include-ablations --run-diag
 ### 四个需要人类把关的拍板节点
 | 阶段 | 状态 | 人类要检查并拍板什么 |
 | --- | --- | --- |
-| **第 0 步（文献查重与硬件定型）** | 已完成 | 查重无撞车；已锁定 16G 5080 (`SmolVLA`) + 24G 4090 (`OpenVLA-OFT`) |
+| **第 0 步（文献查重与底座复现）** | 已完成 | 查重无撞车；5080 已复现 LIBERO 400 回合：**SimVLA 94.25%**（主力）+ **SmolVLA 85.0%**（跨骨干） |
 | **第 1 步（2D 纯 CPU 50 种子验证）** | 已完成 | 痛点实锤、5/6 锁定主检验 $p = 0.0006$、定理 1 全程 0 违反；已明确停梦边界 |
-| **第 2 步（LIBERO 信号探针，`seed=0`）** | **下一步** | 确认 3D 连续画面下 $\Delta\text{proprio}$ 提升物理残差区分度，并实测 LIBERO 任务隐空间余弦重叠度 $\rho$ |
+| **第 2 步（LIBERO 信号探针，`seed=0`）** | **进行中** | `envs/libero_drift.py` 已就位；在 5080 上测 `SimVLA` 隐蔽物理掉分幅度、$\Delta\text{proprio}$ 物理残差 ROC-AUC 与真实特征重叠度 $\rho$ |
 | **第 3 步（LIBERO 冻结方案与检验家族）** | 待启动 | 批准 `seed=0` 全基线跑通与写死的 Holm 清单后，才在 5080/4090 上放行正式多种子 |
 
 ### 常见坑与四条不能踩的红线
@@ -104,4 +105,4 @@ py -3 -B benchmarks/bench_2d_cpu.py --seeds 1..50 --include-ablations --run-diag
 - **红线 4**：匿名补充打包必须用 `py -3 -B` 禁写 `.pyc` 并做全量二进制路径扫描。
 
 ### 给新窗口 AI 的开场白
-> 请先依次阅读 `AGENTS.md`、`human.md`、`docs/idea.md`、`docs/literature_check.md`、`docs/roadmap.md` 和 `docs/rsi_protocol.md`。当前已完成第 0 步文献查重、算力定型（16G RTX 5080 + 24G RTX 4090）与第 1 步纯 CPU 2D 50 种子验证，请启动第 2 步：在 5080/4090 环境上搭建 `envs/libero_drift.py` 并运行 `seed=0` 的 `SmolVLA` 隐蔽物理漂移信号探针与任务间特征重叠度 $\rho$ 实测。
+> 请先依次阅读 `AGENTS.md`、`human.md`、`docs/idea.md`、`docs/literature_check.md`、`docs/roadmap.md` 和 `docs/rsi_protocol.md`。当前已完成第 0 步（文献查重 + 5080 复现 LIBERO 400 回合：SimVLA 94.25%、SmolVLA 85.0%）、第 1 步（2D 50 种子验证）及通用 `envs/libero_drift.py` 封装，请继续推进第 2 步：基于 `SimVLA` 与 `envs/libero_drift.py` 完成 `seed=0` 隐蔽物理漂移信号探针与特征重叠度 $\rho$ 报告。
